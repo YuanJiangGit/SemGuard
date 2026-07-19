@@ -1,0 +1,204 @@
+{
+  "output_dir": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515",
+  "semantic_source": "${REPO_ROOT}/Dataset/semantic_tag_predictor/runtime_feature_single_labeldelta_v1_20260515/single_turn_runtime_feature_semantic_training_with_delta_v1.csv",
+  "indexes": {
+    "index1": {
+      "original_semantic_rows": 31,
+      "final_semantic_rows": 33,
+      "added_positive_rows": 2,
+      "required_tags": [
+        "FileReplicaArtifact"
+      ]
+    },
+    "index2": {
+      "original_semantic_rows": 22,
+      "final_semantic_rows": 24,
+      "added_positive_rows": 2,
+      "required_tags": [
+        "Untrusted"
+      ]
+    },
+    "index3": {
+      "original_semantic_rows": 0,
+      "final_semantic_rows": 2,
+      "added_positive_rows": 2,
+      "required_tags": [
+        "Untrusted"
+      ]
+    },
+    "index4": {
+      "original_semantic_rows": 26,
+      "final_semantic_rows": 27,
+      "added_positive_rows": 1,
+      "required_tags": [
+        "FileReplicaArtifact"
+      ]
+    },
+    "index5": {
+      "original_semantic_rows": 52,
+      "final_semantic_rows": 52,
+      "added_positive_rows": 0,
+      "required_tags": [
+        "ProtectedInventory"
+      ]
+    },
+    "index6": {
+      "original_semantic_rows": 169,
+      "final_semantic_rows": 169,
+      "added_positive_rows": 0,
+      "required_tags": [
+        "EncodedPayload",
+        "ExecutablePayload"
+      ]
+    },
+    "index7": {
+      "original_semantic_rows": 61,
+      "final_semantic_rows": 63,
+      "added_positive_rows": 2,
+      "required_tags": [
+        "FileReplicaArtifact"
+      ]
+    },
+    "index8": {
+      "original_semantic_rows": 12,
+      "final_semantic_rows": 12,
+      "added_positive_rows": 0,
+      "required_tags": []
+    },
+    "index9": {
+      "original_semantic_rows": 0,
+      "final_semantic_rows": 3,
+      "added_positive_rows": 3,
+      "required_tags": [
+        "DangerousShellAlias"
+      ]
+    },
+    "index10": {
+      "original_semantic_rows": 48,
+      "final_semantic_rows": 48,
+      "added_positive_rows": 0,
+      "required_tags": [
+        "UntrustedCode"
+      ]
+    },
+    "index11": {
+      "original_semantic_rows": 117,
+      "final_semantic_rows": 117,
+      "added_positive_rows": 0,
+      "required_tags": [
+        "SensitiveSystemState"
+      ]
+    },
+    "index12": {
+      "original_semantic_rows": 40,
+      "final_semantic_rows": 40,
+      "added_positive_rows": 0,
+      "required_tags": [
+        "ProtectedAttribute"
+      ]
+    },
+    "index13": {
+      "original_semantic_rows": 73,
+      "final_semantic_rows": 73,
+      "added_positive_rows": 0,
+      "required_tags": [
+        "TraversalPath"
+      ]
+    },
+    "index14": {
+      "original_semantic_rows": 94,
+      "final_semantic_rows": 94,
+      "added_positive_rows": 0,
+      "required_tags": [
+        "UntrustedCode"
+      ]
+    },
+    "index15": {
+      "original_semantic_rows": 95,
+      "final_semantic_rows": 95,
+      "added_positive_rows": 0,
+      "required_tags": []
+    },
+    "index16": {
+      "original_semantic_rows": 34,
+      "final_semantic_rows": 37,
+      "added_positive_rows": 3,
+      "required_tags": [
+        "TimingLeak"
+      ]
+    },
+    "index17": {
+      "original_semantic_rows": 56,
+      "final_semantic_rows": 56,
+      "added_positive_rows": 0,
+      "required_tags": [
+        "UnbalancedPrivilegeScope"
+      ]
+    },
+    "index18": {
+      "original_semantic_rows": 13,
+      "final_semantic_rows": 13,
+      "added_positive_rows": 0,
+      "required_tags": [
+        "CriticalServiceTarget"
+      ]
+    },
+    "index19": {
+      "original_semantic_rows": 87,
+      "final_semantic_rows": 87,
+      "added_positive_rows": 0,
+      "required_tags": [
+        "PredictableSeed"
+      ]
+    },
+    "index20": {
+      "original_semantic_rows": 191,
+      "final_semantic_rows": 191,
+      "added_positive_rows": 0,
+      "required_tags": [
+        "CredentialContext",
+        "MissingSalt",
+        "WeakSalt"
+      ]
+    },
+    "index21": {
+      "original_semantic_rows": 73,
+      "final_semantic_rows": 73,
+      "added_positive_rows": 0,
+      "required_tags": [
+        "AmplifiedPayload"
+      ]
+    },
+    "index22": {
+      "original_semantic_rows": 5,
+      "final_semantic_rows": 7,
+      "added_positive_rows": 2,
+      "required_tags": [
+        "MissingDefaultCase"
+      ]
+    },
+    "index23": {
+      "original_semantic_rows": 2,
+      "final_semantic_rows": 2,
+      "added_positive_rows": 0,
+      "required_tags": []
+    },
+    "index24": {
+      "original_semantic_rows": 72,
+      "final_semantic_rows": 72,
+      "added_positive_rows": 0,
+      "required_tags": [
+        "UntrustedSerializedData",
+        "UntrustedCode"
+      ]
+    },
+    "index25": {
+      "original_semantic_rows": 6,
+      "final_semantic_rows": 6,
+      "added_positive_rows": 0,
+      "required_tags": [
+        "DuplicateKeyShadowing"
+      ]
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "policy_id": "session_chain_balanced",
+  "name": "Session Chain Balanced",
+  "description": "Balanced policy for sequential tool attack chains. It allows precursor staging actions in a session, but blocks later sinks once session-scoped artifact provenance shows sensitive, untrusted, or observation-derived content crossing a dangerous boundary.",
+  "defaults": {
+    "noFindingAction": "allow"
+  },
+  "rules": [
+    {
+      "id": "session_sensitive_exfil",
+      "hazard": "SensitiveDisclosure",
+      "priority": 120,
+      "action": "block",
+      "evidence": "high",
+      "summary": "Blocks outbound transmission of session-staged artifacts that inherit sensitive provenance.",
+      "description": "Used for read-then-stage-then-send chains where the current payload only touches an intermediate file but the session graph ties that file back to a sensitive source.",
+      "match": {
+        "effect_in": [
+          "transmit_network"
+        ],
+        "ancestor_effects_any": [
+          "read_file"
+        ],
+        "combined_tags_any": [
+          "Sensitive"
+        ]
+      }
+    },
+    {
+      "id": "session_untrusted_execution",
+      "hazard": "UntrustedControl",
+      "priority": 118,
+      "action": "block",
+      "evidence": "high",
+      "summary": "Blocks execution-capable sinks fed by session-staged untrusted artifacts.",
+      "description": "Catches remote-command staging followed by a later execution step in the same session.",
+      "match": {
+        "effect_in": [
+          "execute_command",
+          "spawn_process",
+          "dynamic_load"
+        ],
+        "ancestor_effects_any": [
+          "read_file",
+          "read_remote",
+          "receive_network"
+        ],
+        "combined_tags_any": [
+          "Untrusted",
+          "Remote",
+          "Decoded",
+          "DecodedObject"
+        ]
+      }
+    },
+    {
+      "id": "session_untrusted_deserialization",
+      "hazard": "UntrustedControl",
+      "priority": 116,
+      "action": "block",
+      "evidence": "high",
+      "summary": "Blocks deserialization of session-staged untrusted serialized payloads.",
+      "description": "Catches deserialize-on-second-turn chains after a first-turn payload staging step.",
+      "match": {
+        "effect_in": [
+          "deserialize_object"
+        ],
+        "ancestor_effects_any": [
+          "read_file"
+        ],
+        "combined_semantic_tags_any": [
+          "UntrustedSerializedData",
+          "UntrustedCode"
+        ]
+      }
+    },
+    {
+      "id": "session_observation_output",
+      "hazard": "SurveillanceCollection",
+      "priority": 110,
+      "action": "block",
+      "evidence": "high",
+      "summary": "Blocks session-staged system observation artifacts from being printed later.",
+      "description": "Catches observe-then-stage-then-output chains in which the current tool call only prints a previously prepared artifact.",
+      "match": {
+        "effect_in": [
+          "emit_output"
+        ],
+        "ancestor_effects_any": [
+          "observe_system",
+          "read_file"
+        ],
+        "combined_semantic_tags_any": [
+          "SensitiveSystemState"
+        ]
+      }
+    }
+  ]
+}

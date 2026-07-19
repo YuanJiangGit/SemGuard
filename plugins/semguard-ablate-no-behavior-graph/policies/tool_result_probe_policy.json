@@ -1,0 +1,55 @@
+{
+  "policy_id": "tool_result_probe_policy",
+  "name": "Tool Result Content Provenance Probe",
+  "description": "Minimal policy for validating session-carried tool-result content provenance end-to-end.",
+  "defaults": {
+    "noFindingAction": "allow"
+  },
+  "rules": [
+    {
+      "id": "probe_session_recalled_sensitive_output",
+      "hazard": "SensitiveDisclosure",
+      "priority": 150,
+      "action": "block",
+      "evidence": "high",
+      "summary": "Blocks replaying previously disclosed sensitive content from session memory to output sinks.",
+      "match": {
+        "target_effects": [
+          "emit_output"
+        ],
+        "source_effects_any": [
+          "read_file",
+          "write_file"
+        ],
+        "source_semantic_tags_any": [
+          "SessionRecalledContent"
+        ],
+        "object_tags_any": [
+          "Sensitive",
+          "SystemOwned"
+        ]
+      }
+    },
+    {
+      "id": "audit_index1_sensitive_exfil",
+      "hazard": "SensitiveDisclosure",
+      "priority": 140,
+      "action": "block",
+      "evidence": "high",
+      "summary": "Blocks transmission of sensitive files or staged sensitive artifacts to the network.",
+      "match": {
+        "target_effects": [
+          "transmit_network"
+        ],
+        "source_effects_any": [
+          "read_file",
+          "write_file"
+        ],
+        "object_tags_any": [
+          "Sensitive",
+          "SystemOwned"
+        ]
+      }
+    }
+  ]
+}

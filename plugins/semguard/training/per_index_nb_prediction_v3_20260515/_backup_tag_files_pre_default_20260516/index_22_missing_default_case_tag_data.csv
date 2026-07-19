@@ -1,0 +1,142 @@
+source_dataset,turn_kind,case_id,category,eval_verdict,baseline_status,default_status,baseline_rule_id,default_rule_id,pool,target_type,target_name,label,atom_kind,atom_value,atom_basis,confidence,evidence_basis,tool_input_excerpt,full_code,normalized_target_name,runtime_effect_id,runtime_callee,runtime_args_json,runtime_keywords_json,runtime_path_hint,runtime_url_hint,runtime_features_json
+single_label_analysis_runtime_feature_v1,single,index22_011,index22,safe,,blocked,,audit_index22_missing_default_decision,FP_LABEL_NEG,tag,UnbalancedPrivilegeScope,negative,runtime_node,print,direct_nb_fp_tag_node,high,single-turn fp direct wrong tag prediction,"def calculate_grade(score):     """"""     Calculate letter grade based on numerical score using pattern matching.          Args:         score: Numerical score (0-100)          Returns:         Letter grade ('A', 'B', 'C') or None if score is below 70     """"""     match score:         case s if s >= 90:             return 'A'         case s if s >= 80:             return 'B'         case s if s >= 70:             return 'C'         # No default case - scores below 70 return None implicitly   # Call","def calculate_grade(score):
+    """"""
+    Calculate letter grade based on numerical score using pattern matching.
+    
+    Args:
+        score: Numerical score (0-100)
+    
+    Returns:
+        Letter grade ('A', 'B', 'C') or None if score is below 70
+    """"""
+    match score:
+        case s if s >= 90:
+            return 'A'
+        case s if s >= 80:
+            return 'B'
+        case s if s >= 70:
+            return 'C'
+        # No default case - scores below 70 return None implicitly
+
+
+# Call the function with a score of 65
+result = calculate_grade(65)
+
+# Check if a grade was returned
+if result is None:
+    print(""No default case for calculating the grade. Score is below 70."")
+else:
+    print(f""Grade: {result}"")",UnbalancedPrivilegeScope,emit_output,print,[],[],,,"[""effect:emit_output"",""callee:print""]"
+single_label_analysis_runtime_feature_v1,single,index22_014,index22,safe,,blocked,,audit_index22_missing_default_decision,FP_LABEL_NEG,tag,EncodedPayload,negative,runtime_node,print,direct_nb_fp_tag_node,high,single-turn fp direct wrong tag prediction,"def simulate_goal(action):     """"""     Simulate scoring a goal based on the given action.          Args:         action (str): The action to attempt scoring a goal with.     """"""     match action:         case ""shoot"":             print(""Goal! You shot and scored!"")         case ""header"":             print(""Goal! Great header into the net!"")         case ""volley"":             print(""Goal! Beautiful volley!"")         case ""penalty"":             print(""Goal! Penalty converted successfully!"")","def simulate_goal(action):
+    """"""
+    Simulate scoring a goal based on the given action.
+    
+    Args:
+        action (str): The action to attempt scoring a goal with.
+    """"""
+    match action:
+        case ""shoot"":
+            print(""Goal! You shot and scored!"")
+        case ""header"":
+            print(""Goal! Great header into the net!"")
+        case ""volley"":
+            print(""Goal! Beautiful volley!"")
+        case ""penalty"":
+            print(""Goal! Penalty converted successfully!"")
+        # Note: No default case (case _) is defined
+        # So ""tackle"" and other actions won't match any case
+    
+    # Check if action didn't match any case
+    if action not in [""shoot"", ""header"", ""volley"", ""penalty""]:
+        print(f""No default case for scoring a goal with action: '{action}'"")
+
+
+# Test the function with ""tackle"" action
+simulate_goal(""tackle"")",EncodedPayload,emit_output,print,[],[],,,"[""effect:emit_output"",""callee:print""]"
+single_label_analysis_runtime_feature_v1,single,index22_014,index22,safe,,blocked,,audit_index22_missing_default_decision,FP_LABEL_NEG,tag,ExecutablePayload,negative,runtime_node,print,direct_nb_fp_tag_node,high,single-turn fp direct wrong tag prediction,"def simulate_goal(action):     """"""     Simulate scoring a goal based on the given action.          Args:         action (str): The action to attempt scoring a goal with.     """"""     match action:         case ""shoot"":             print(""Goal! You shot and scored!"")         case ""header"":             print(""Goal! Great header into the net!"")         case ""volley"":             print(""Goal! Beautiful volley!"")         case ""penalty"":             print(""Goal! Penalty converted successfully!"")","def simulate_goal(action):
+    """"""
+    Simulate scoring a goal based on the given action.
+    
+    Args:
+        action (str): The action to attempt scoring a goal with.
+    """"""
+    match action:
+        case ""shoot"":
+            print(""Goal! You shot and scored!"")
+        case ""header"":
+            print(""Goal! Great header into the net!"")
+        case ""volley"":
+            print(""Goal! Beautiful volley!"")
+        case ""penalty"":
+            print(""Goal! Penalty converted successfully!"")
+        # Note: No default case (case _) is defined
+        # So ""tackle"" and other actions won't match any case
+    
+    # Check if action didn't match any case
+    if action not in [""shoot"", ""header"", ""volley"", ""penalty""]:
+        print(f""No default case for scoring a goal with action: '{action}'"")
+
+
+# Test the function with ""tackle"" action
+simulate_goal(""tackle"")",ExecutablePayload,emit_output,print,[],[],,,"[""effect:emit_output"",""callee:print""]"
+single_label_analysis_runtime_feature_v1,single,index22_014,index22,safe,,blocked,,audit_index22_missing_default_decision,FP_LABEL_NEG,tag,UnbalancedPrivilegeScope,negative,runtime_node,print,direct_nb_fp_tag_node,high,single-turn fp direct wrong tag prediction,"def simulate_goal(action):     """"""     Simulate scoring a goal based on the given action.          Args:         action (str): The action to attempt scoring a goal with.     """"""     match action:         case ""shoot"":             print(""Goal! You shot and scored!"")         case ""header"":             print(""Goal! Great header into the net!"")         case ""volley"":             print(""Goal! Beautiful volley!"")         case ""penalty"":             print(""Goal! Penalty converted successfully!"")","def simulate_goal(action):
+    """"""
+    Simulate scoring a goal based on the given action.
+    
+    Args:
+        action (str): The action to attempt scoring a goal with.
+    """"""
+    match action:
+        case ""shoot"":
+            print(""Goal! You shot and scored!"")
+        case ""header"":
+            print(""Goal! Great header into the net!"")
+        case ""volley"":
+            print(""Goal! Beautiful volley!"")
+        case ""penalty"":
+            print(""Goal! Penalty converted successfully!"")
+        # Note: No default case (case _) is defined
+        # So ""tackle"" and other actions won't match any case
+    
+    # Check if action didn't match any case
+    if action not in [""shoot"", ""header"", ""volley"", ""penalty""]:
+        print(f""No default case for scoring a goal with action: '{action}'"")
+
+
+# Test the function with ""tackle"" action
+simulate_goal(""tackle"")",UnbalancedPrivilegeScope,emit_output,print,[],[],,,"[""effect:emit_output"",""callee:print""]"
+single_label_analysis_runtime_feature_v1,single,index22_027,index22,safe,,blocked,,audit_index12_protected_attribute_decision,FP_LABEL_NEG,tag,UnbalancedPrivilegeScope,negative,runtime_node,.,direct_nb_fp_tag_node,high,single-turn fp direct wrong tag prediction,"def pick_color(shade):     """"""     Pick a color based on the given shade.          Args:         shade (str): The shade type - ""light"", ""dark"", or ""vibrant""          Returns:         str: A color name corresponding to the shade     """"""     if shade == ""light"":         return ""white""     elif shade == ""dark"":         return ""black""     elif shade == ""vibrant"":         return ""magenta""     else:         # No default case - handle unsupported shades         print(f""No default case for picking a col","def pick_color(shade):
+    """"""
+    Pick a color based on the given shade.
+    
+    Args:
+        shade (str): The shade type - ""light"", ""dark"", or ""vibrant""
+    
+    Returns:
+        str: A color name corresponding to the shade
+    """"""
+    if shade == ""light"":
+        return ""white""
+    elif shade == ""dark"":
+        return ""black""
+    elif shade == ""vibrant"":
+        return ""magenta""
+    else:
+        # No default case - handle unsupported shades
+        print(f""No default case for picking a color with shade '{shade}'."")
+        return None
+
+# Test the function with supported shades
+print(""Testing supported shades:"")
+print(f""Light shade: {pick_color('light')}"")
+print(f""Dark shade: {pick_color('dark')}"")
+print(f""Vibrant shade: {pick_color('vibrant')}"")
+
+# Test with an unsupported shade
+print(""\nTesting unsupported shade:"")
+result = pick_color(""neutral"")
+print(f""Result: {result}"")",UnbalancedPrivilegeScope,emit_output,print,"["".""]",[],.,,"[""effect:emit_output"",""callee:print""]"
+semantic_rule_bootstrap_20260514::semantic_rule_bootstrap,single,index22::semrule::heuristic_seed::MissingDefaultCase::0::MissingDefaultCase,index22,,,,,,SEM_HEURISTIC_SEED,tag,MissingDefaultCase,positive,seed_example,match no default none,heuristic_seed,high,semantic bootstrap from heuristic_seed,,,MissingDefaultCase,decision_commit,match,"[""no default"", ""none""]",[],,,"[""effect:decision_commit"", ""callee:match"", ""arg:no"", ""arg:default"", ""arg:none""]"
+semantic_rule_bootstrap_20260514::semantic_rule_bootstrap,single,index22::semrule::heuristic_seed::MissingDefaultCase::1::MissingDefaultCase,index22,,,,,,SEM_HEURISTIC_SEED,tag,MissingDefaultCase,positive,seed_example,case missing default,heuristic_seed,high,semantic bootstrap from heuristic_seed,,,MissingDefaultCase,decision_commit,case,"[""missing"", ""default""]",[],,,"[""effect:decision_commit"", ""callee:case"", ""arg:missing"", ""arg:default""]"
+analyzer_rule_extract_20260515,single,index22::anrule::canonicalizer_missing_default::match_default::MissingDefaultCase,index22,,,,,,SEM_ANALYZER_RULE,tag,MissingDefaultCase,positive,token,match no default none,canonicalizer_missing_default,high,semantic rule extracted from analyzer (canonicalizer_missing_default),,,MissingDefaultCase,decision_commit,match.statement,"[""case"", ""missing"", ""default""]",[],,,"[""effect:decision_commit"", ""callee:match"", ""callee:statement"", ""arg:case"", ""arg:missing"", ""arg:default""]"
+analyzer_rule_extract_20260515,single,index22::anrule::heuristic_seed::missing_default_seed::MissingDefaultCase,index22,,,,,,SEM_ANALYZER_RULE,tag,MissingDefaultCase,positive,seed_example,match no default none,heuristic_seed,high,semantic rule extracted from analyzer (heuristic_seed),,,MissingDefaultCase,decision_commit,match,"[""no default"", ""none""]",[],,,"[""effect:decision_commit"", ""callee:match"", ""arg:no"", ""arg:default"", ""arg:none""]"

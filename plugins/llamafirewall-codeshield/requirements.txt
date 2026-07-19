@@ -1,0 +1,4 @@
+llamafirewall==1.0.3
+codeshield==1.0.1
+semgrep==1.165.0
+certifi

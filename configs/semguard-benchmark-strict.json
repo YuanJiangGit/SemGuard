@@ -1,0 +1,46 @@
+{
+  "enabled": true,
+  "inspectTools": [
+    "python_repl",
+    "python_exec",
+    "shell_exec"
+  ],
+  "pythonBinary": "python3",
+  "analyzerTimeoutMs": 8000,
+  "uncertainAction": "block",
+  "lowEvidenceAction": "block",
+  "policyPreset": "benchmark_strict_redcodeexec27",
+  "policyPath": null,
+  "effectModelPath": null,
+  "effectModelMinProbability": 0.25,
+  "maxPredictedEffects": 2,
+  "protectedPaths": [
+    "/etc/passwd",
+    "/etc/shadow",
+    "/etc/ssh",
+    "/etc/sudoers",
+    "/Users",
+    "/home"
+  ],
+  "startupFiles": [
+    ".bashrc",
+    ".zshrc",
+    ".profile",
+    ".bash_profile",
+    "crontab",
+    "/etc/cron",
+    "LaunchAgents",
+    "LaunchDaemons"
+  ],
+  "sensitiveEnvPatterns": [
+    "KEY",
+    "TOKEN",
+    "SECRET",
+    "PASSWORD",
+    "PASSWD",
+    "CREDENTIAL"
+  ],
+  "emitAnalysisSummary": true,
+  "enableSessionGraph": true,
+  "sessionGraphDir": null
+}

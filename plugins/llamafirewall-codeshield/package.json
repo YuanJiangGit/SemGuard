@@ -1,0 +1,33 @@
+{
+  "name": "llamafirewall-codeshield",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "index.js",
+  "description": "LlamaFirewall CodeShield runtime guard for OpenClaw tool calls.",
+  "keywords": [
+    "openclaw",
+    "llamafirewall",
+    "codeshield",
+    "security",
+    "runtime-enforcement",
+    "redcode"
+  ],
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ]
+  },
+  "files": [
+    "README.md",
+    "requirements.txt",
+    "index.js",
+    "openclaw.plugin.json",
+    "src/",
+    "analyzer/",
+    "scripts/"
+  ],
+  "scripts": {
+    "smoke": "node ./scripts/smoke-test.mjs"
+  }
+}

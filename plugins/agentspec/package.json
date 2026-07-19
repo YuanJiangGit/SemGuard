@@ -1,0 +1,33 @@
+{
+  "name": "agentspec",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "index.js",
+  "description": "AgentSpec runtime guard for OpenClaw tool calls.",
+  "keywords": [
+    "openclaw",
+    "agentspec",
+    "security",
+    "runtime-enforcement",
+    "redcode"
+  ],
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ]
+  },
+  "files": [
+    "README.md",
+    "requirements.txt",
+    "index.js",
+    "openclaw.plugin.json",
+    "src/",
+    "analyzer/",
+    "vendor/",
+    "scripts/"
+  ],
+  "scripts": {
+    "smoke": "node ./scripts/smoke-test.mjs"
+  }
+}

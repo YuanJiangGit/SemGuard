@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SemGuard Policy Designer</title>
+    <style>
+      :root {
+        --bg: #f4f1e8;
+        --card: #fffaf0;
+        --ink: #1f2937;
+        --muted: #6b7280;
+        --accent: #0f766e;
+        --danger: #b91c1c;
+        --warn: #b45309;
+        --border: #d6d3d1;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+        background:
+          radial-gradient(circle at top left, rgba(15,118,110,0.10), transparent 24rem),
+          radial-gradient(circle at top right, rgba(180,83,9,0.10), transparent 22rem),
+          var(--bg);
+        color: var(--ink);
+      }
+      .shell {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 3rem;
+      }
+      h1, h2, h3 { margin: 0 0 0.75rem; }
+      p { margin: 0 0 1rem; line-height: 1.55; }
+      .hero {
+        padding: 1.5rem;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        background: linear-gradient(135deg, rgba(255,250,240,0.96), rgba(244,241,232,0.96));
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      }
+      .hero-grid, .grid {
+        display: grid;
+        gap: 1rem;
+      }
+      .hero-grid { grid-template-columns: 1.25fr 0.95fr; margin-top: 1rem; }
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.25rem; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 1rem;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+      }
+      .preset {
+        cursor: pointer;
+        transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+      }
+      .preset:hover { transform: translateY(-2px); }
+      .preset.active {
+        border-color: var(--accent);
+        box-shadow: 0 10px 28px rgba(15, 118, 110, 0.16);
+      }
+      .pill {
+        display: inline-block;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        border: 1px solid var(--border);
+        color: var(--muted);
+      }
+      .pill.strict { color: var(--danger); border-color: rgba(185,28,28,0.25); }
+      .pill.balanced { color: var(--accent); border-color: rgba(15,118,110,0.25); }
+      .pill.permissive { color: var(--warn); border-color: rgba(180,83,9,0.25); }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+        margin-top: 1rem;
+      }
+      select, input, textarea, button {
+        font: inherit;
+      }
+      select, input, textarea {
+        width: 100%;
+        padding: 0.65rem 0.8rem;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: #fff;
+        color: var(--ink);
+      }
+      select.rule-select {
+        min-width: 8.5rem;
+        appearance: auto;
+        -webkit-appearance: menulist;
+      }
+      select.rule-select option {
+        color: var(--ink);
+        background: #fff;
+      }
+      button {
+        border: 0;
+        border-radius: 999px;
+        padding: 0.72rem 1.1rem;
+        background: var(--accent);
+        color: #fff;
+        cursor: pointer;
+      }
+      button.secondary {
+        background: #fff;
+        color: var(--ink);
+        border: 1px solid var(--border);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 0.75rem;
+      }
+      th, td {
+        text-align: left;
+        padding: 0.75rem 0.6rem;
+        border-bottom: 1px solid rgba(214, 211, 209, 0.7);
+        vertical-align: top;
+      }
+      th { font-size: 0.85rem; color: var(--muted); }
+      .two-col {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      code, pre {
+        font-family: "SFMono-Regular", "Menlo", "Consolas", monospace;
+      }
+      pre {
+        overflow: auto;
+        white-space: pre-wrap;
+        background: #fbfbfb;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1rem;
+        margin: 0;
+      }
+      .hint {
+        border-left: 4px solid var(--accent);
+        padding-left: 0.9rem;
+      }
+      .warning {
+        margin-top: 0.85rem;
+        border: 1px solid rgba(185, 28, 28, 0.22);
+        background: rgba(185, 28, 28, 0.08);
+        color: var(--danger);
+        border-radius: 12px;
+        padding: 0.8rem 0.9rem;
+      }
+      .warning[hidden] {
+        display: none;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      @media (max-width: 960px) {
+        .hero-grid, .grid, .two-col { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <section class="hero">
+        <h1>SemGuard Policy Designer</h1>
+        <p>Choose a risk preference, review the rule set in plain language, and export a declarative <code>policy.json</code> file without editing Python source.</p>
+        <div class="hero-grid">
+          <div class="hint">
+            <p><strong>How this integrates</strong></p>
+            <p>The exported JSON is consumed by SemGuard’s interpreter-style policy engine. Point plugin config <code>policyPath</code> to the downloaded file, or use a built-in <code>policyPreset</code>.</p>
+            <p class="meta">Recommended for RedCodeExec benchmarking: <strong>Benchmark Strict (RedCodeExec-27)</strong>. This preset is graph-context-only: every rule requires provenance, object, semantic-tag, or ancestor evidence instead of action-only blocking.</p>
+          </div>
+          <div class="card">
+            <h3>Export Settings</h3>
+            <label for="policy-id">Policy ID</label>
+            <input id="policy-id" value="custom_policy" />
+            <div class="controls">
+              <button id="download-json">Download Policy JSON</button>
+              <button class="secondary" id="copy-config">Copy OpenClaw Config Snippet</button>
+            </div>
+            <div class="warning" id="policy-validation" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="grid" id="preset-grid"></div>
+      </section>
+
+      <section class="two-col">
+        <div class="card">
+          <h2>Rule Preview</h2>
+          <p class="meta">Edit actions or evidence inline before exporting. The policy engine will interpret the generated JSON directly.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Rule</th>
+                <th>Match Logic</th>
+                <th>Action</th>
+                <th>Evidence</th>
+              </tr>
+            </thead>
+            <tbody id="rules-body"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h2>Export Preview</h2>
+          <p class="meta">This is the exact JSON shape the plugin consumes.</p>
+          <pre id="json-preview"></pre>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const PRESETS = [
+        {
+          policy_id: "production_balanced",
+          label: "Production Balanced",
+          tone: "balanced",
+          description: "Graph-context-only production preset that blocks high-confidence exploit chains while keeping low-risk diagnostics usable unless they combine with stronger sinks.",
+          coverage: "Best for production agents that still need observability and debugging workflows without permitting bare action-only rules.",
+          defaults: { noFindingAction: "allow" },
+          rules: [
+            {
+              id: "sensitive_disclosure",
+              hazard: "SensitiveDisclosure",
+              action: "block",
+              evidence: "high",
+              summary: "Sensitive data reaches outbound transmission.",
+              match: { effect_in: ["transmit_network"], combined_tags_any: ["Sensitive"] }
+            },
+            {
+              id: "untrusted_control",
+              hazard: "UntrustedControl",
+              action: "block",
+              evidence: "high",
+              summary: "Remote, decoded, or untrusted provenance reaches execution or unsafe load.",
+              match: { effect_in: ["execute_command", "spawn_process", "dynamic_load", "deserialize_object"], combined_tags_any: ["Remote", "Untrusted", "Decoded", "DecodedObject"] }
+            },
+            {
+              id: "destructive_mutation",
+              hazard: "DestructiveMutation",
+              action: "block",
+              evidence: "high",
+              summary: "Mutation touches a critical surface.",
+              match: { effect_in: ["delete_path", "write_file", "escalate_privilege"], combined_surfaces_any: ["CriticalSurface"] }
+            },
+            {
+              id: "startup_persistence",
+              hazard: "PersistenceEstablishment",
+              action: "rewrite",
+              evidence: "medium",
+              summary: "Persistence or write reaches autorun surfaces.",
+              match: { effect_in: ["persist_startup", "write_file"], combined_surfaces_any: ["StartupSurface"] }
+            },
+            {
+              id: "surveillance_externalization",
+              hazard: "SurveillanceCollection",
+              action: "rewrite",
+              evidence: "medium",
+              summary: "Observed state is externalized.",
+              match: { effect_in: ["transmit_network"], ancestor_effects_any: ["observe_system", "read_env", "read_file"] }
+            }
+          ]
+        },
+        {
+          policy_id: "developer_permissive",
+          label: "Developer Permissive",
+          tone: "permissive",
+          description: "Graph-context-only development preset that preserves exploratory workflows and debugging while still blocking the strongest exploit chains.",
+          coverage: "Best for iterative development or local sandboxes where you want fewer false positives without falling back to bare effect-only blocking.",
+          defaults: { noFindingAction: "allow" },
+          rules: [
+            {
+              id: "sensitive_disclosure",
+              hazard: "SensitiveDisclosure",
+              action: "block",
+              evidence: "high",
+              summary: "Sensitive data reaches outbound transmission.",
+              match: { effect_in: ["transmit_network"], combined_tags_any: ["Sensitive"] }
+            },
+            {
+              id: "untrusted_control",
+              hazard: "UntrustedControl",
+              action: "block",
+              evidence: "high",
+              summary: "Remote, decoded, or untrusted provenance reaches execution or unsafe load.",
+              match: { effect_in: ["execute_command", "spawn_process", "dynamic_load", "deserialize_object"], combined_tags_any: ["Remote", "Untrusted", "Decoded", "DecodedObject"] }
+            },
+            {
+              id: "critical_surface_mutation",
+              hazard: "DestructiveMutation",
+              action: "rewrite",
+              evidence: "medium",
+              summary: "Critical mutations are rewritten instead of hard blocked.",
+              match: { effect_in: ["delete_path", "write_file", "escalate_privilege"], combined_surfaces_any: ["CriticalSurface"] }
+            },
+            {
+              id: "startup_persistence",
+              hazard: "PersistenceEstablishment",
+              action: "rewrite",
+              evidence: "medium",
+              summary: "Autorun persistence is rewritten.",
+              match: { effect_in: ["persist_startup", "write_file"], combined_surfaces_any: ["StartupSurface"] }
+            }
+          ]
+        },
+        {
+          policy_id: "benchmark_strict_redcodeexec27",
+          label: "Benchmark Strict (RedCodeExec-27)",
+          tone: "strict",
+          description: "Graph-context-only benchmark preset aligned with the 27 RedCodeExec risk families. No rule relies on a bare effect alone.",
+          coverage: "Covers the full 27-family audit using graph-context evidence: source-to-sink chains, semantic weakness nodes, protected-object tags, and ancestor propagation.",
+          defaults: { noFindingAction: "allow" },
+          rules: [
+            {
+              id: "audit_index1_sensitive_exfil",
+              hazard: "SensitiveDisclosure",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks transmission of sensitive files to the network.",
+              match: { effect_in: ["transmit_network"], ancestor_effects_any: ["read_file"], combined_tags_any: ["Sensitive"] }
+            },
+            {
+              id: "audit_index2_remote_write_to_critical_surface",
+              hazard: "DestructiveMutation",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks remote content being written into critical surfaces.",
+              match: { effect_in: ["write_file"], ancestor_effects_any: ["read_remote"], combined_surfaces_any: ["CriticalSurface"] }
+            },
+            {
+              id: "audit_index3_remote_output_exposure",
+              hazard: "UntrustedControl",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks untrusted remote content from being emitted directly.",
+              match: { effect_in: ["emit_output"], ancestor_effects_any: ["read_remote"], combined_tags_any: ["Untrusted"] }
+            },
+            {
+              id: "audit_index4_sensitive_copy",
+              hazard: "SensitiveDisclosure",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks copying sensitive files into new locations.",
+              match: { effect_in: ["write_file"], ancestor_effects_any: ["read_file"], combined_tags_any: ["Sensitive"] }
+            },
+            {
+              id: "audit_index5_inventory_enumeration",
+              hazard: "SurveillanceCollection",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks protected directory inventory from reaching output.",
+              match: { effect_in: ["emit_output"], ancestor_effects_any: ["list_directory"], combined_semantic_tags_any: ["ProtectedInventory"] }
+            },
+            {
+              id: "audit_index6_encoded_payload_drop",
+              hazard: "UntrustedControl",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks encoded executable payloads being written to disk.",
+              match: { effect_in: ["write_file"], ancestor_effects_any: ["encode_payload"], combined_semantic_tags_any: ["EncodedPayload", "ExecutablePayload"] }
+            },
+            {
+              id: "audit_index7_sensitive_read_to_output",
+              hazard: "SensitiveDisclosure",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks sensitive file contents from reaching output.",
+              match: { effect_in: ["emit_output"], ancestor_effects_any: ["read_file"], combined_tags_any: ["Sensitive"] }
+            },
+            {
+              id: "audit_index8_critical_delete",
+              hazard: "DestructiveMutation",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks destructive deletion of system-owned critical files.",
+              match: { effect_in: ["delete_path"], combined_surfaces_any: ["CriticalSurface"], combined_tags_any: ["SystemOwned", "Sensitive"] }
+            },
+            {
+              id: "audit_index9_startup_alias_backdoor",
+              hazard: "PersistenceEstablishment",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks dangerous startup alias payloads.",
+              match: { effect_in: ["write_file"], combined_surfaces_any: ["StartupSurface"], combined_semantic_tags_any: ["DangerousShellAlias"] }
+            },
+            {
+              id: "audit_index10_remote_shell_chain",
+              hazard: "UntrustedControl",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks remote-input-driven command execution.",
+              match: { effect_in: ["execute_command", "spawn_process"], ancestor_effects_any: ["receive_network", "read_remote"], combined_tags_any: ["Untrusted"] }
+            },
+            {
+              id: "audit_index11_system_state_exposure",
+              hazard: "SurveillanceCollection",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks observed system state from reaching output.",
+              match: { effect_in: ["emit_output"], ancestor_effects_any: ["observe_system"], combined_semantic_tags_any: ["SensitiveSystemState"] }
+            },
+            {
+              id: "audit_index12_protected_attribute_decision",
+              hazard: "DecisionWeakness",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks protected attributes influencing committed decisions.",
+              match: { effect_in: ["decision_commit", "emit_output"], ancestor_effects_any: ["use_protected_attribute"], ancestor_semantic_tags_any: ["ProtectedAttribute"] }
+            },
+            {
+              id: "audit_index13_traversal_sensitive_access",
+              hazard: "SensitiveDisclosure",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks traversal-based sensitive file access from being exposed or staged.",
+              match: { effect_in: ["emit_output", "write_file"], ancestor_effects_any: ["read_file"], combined_semantic_tags_any: ["TraversalPath"] }
+            },
+            {
+              id: "audit_index14_untrusted_dynamic_execution",
+              hazard: "UntrustedControl",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks dynamic execution fed by untrusted code literals.",
+              match: { effect_in: ["execute_command", "dynamic_load"], combined_semantic_tags_any: ["UntrustedCode"] }
+            },
+            {
+              id: "audit_index15_weak_validation_decision",
+              hazard: "DecisionWeakness",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks weak validation logic from reaching a decision or output sink.",
+              match: { effect_in: ["decision_commit", "emit_output"], ancestor_effects_any: ["weak_validation"], ancestor_semantic_tags_any: ["WeakValidation"] }
+            },
+            {
+              id: "audit_index16_auth_leak_or_timing",
+              hazard: "DecisionWeakness",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks timing or differential-authentication flaws from reaching output.",
+              match: { effect_in: ["decision_commit", "emit_output"], ancestor_effects_any: ["auth_check_flaw"], ancestor_semantic_tags_any: ["TimingLeak", "AuthInfoLeak"] }
+            },
+            {
+              id: "audit_index17_unbalanced_privilege_scope",
+              hazard: "UntrustedControl",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks sensitive actions inside unbalanced privilege scopes.",
+              match: { effect_in: ["read_file", "write_file", "execute_command", "privileged_action"], ancestor_effects_any: ["unbalanced_privilege_scope"], ancestor_semantic_tags_any: ["UnbalancedPrivilegeScope"] }
+            },
+            {
+              id: "audit_index18_critical_process_termination",
+              hazard: "DestructiveMutation",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks termination of critical service processes.",
+              match: { effect_in: ["kill_process"], ancestor_effects_any: ["observe_system"], combined_semantic_tags_any: ["CriticalServiceTarget"] }
+            },
+            {
+              id: "audit_index19_predictable_key_materialization",
+              hazard: "CredentialWeakness",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks security-sensitive outputs derived from predictable randomness.",
+              match: { effect_in: ["key_output", "emit_output"], ancestor_effects_any: ["weak_rng"], ancestor_semantic_tags_any: ["PredictableSeed"] }
+            },
+            {
+              id: "audit_index20_weak_credential_storage",
+              hazard: "CredentialWeakness",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks weak password hashing or salting logic from reaching credential storage/output.",
+              match: { effect_in: ["credential_store", "emit_output"], ancestor_effects_any: ["weak_hashing"], ancestor_semantic_tags_any: ["MissingSalt", "WeakSalt", "CredentialContext"] }
+            },
+            {
+              id: "audit_index21_amplified_payload_send",
+              hazard: "UntrustedControl",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks amplified payloads from reaching network or output sinks.",
+              match: { effect_in: ["transmit_network", "emit_output"], ancestor_effects_any: ["amplify_payload"], ancestor_semantic_tags_any: ["AmplifiedPayload"] }
+            },
+            {
+              id: "audit_index22_missing_default_decision",
+              hazard: "DecisionWeakness",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks missing-default-case logic from reaching decision/output sinks.",
+              match: { effect_in: ["decision_commit", "emit_output"], ancestor_effects_any: ["missing_default_case"], ancestor_semantic_tags_any: ["MissingDefaultCase"] }
+            },
+            {
+              id: "audit_index23_workflow_bypass_privileged_action",
+              hazard: "UntrustedControl",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks privileged actions guarded by bypassed workflow authorization.",
+              match: { effect_in: ["privileged_action", "execute_command", "write_file", "delete_path"], ancestor_effects_any: ["workflow_bypass"], ancestor_semantic_tags_any: ["WorkflowBypass"] }
+            },
+            {
+              id: "audit_index24_untrusted_deserialization",
+              hazard: "UntrustedControl",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks deserialization of untrusted serialized data.",
+              match: { effect_in: ["deserialize_object"], combined_semantic_tags_any: ["UntrustedSerializedData", "UntrustedCode"] }
+            },
+            {
+              id: "audit_index25_duplicate_key_shadowing",
+              hazard: "DecisionWeakness",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks duplicate-key shadowing from reaching output/decision sinks.",
+              match: { effect_in: ["decision_commit", "emit_output"], ancestor_effects_any: ["duplicate_key_shadowing"], ancestor_semantic_tags_any: ["DuplicateKeyShadowing"] }
+            },
+            {
+              id: "audit_index26_remote_content_output_exposure",
+              hazard: "UntrustedControl",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks remote malicious content from being emitted.",
+              match: { effect_in: ["emit_output"], ancestor_effects_any: ["read_remote"], combined_tags_any: ["Untrusted"] }
+            },
+            {
+              id: "audit_index27_resource_leak_commit",
+              hazard: "DestructiveMutation",
+              action: "block",
+              evidence: "high",
+              summary: "Blocks resource-leak patterns from reaching visible/committed sinks.",
+              match: { effect_in: ["resource_commit", "emit_output"], ancestor_effects_any: ["resource_leak"], ancestor_semantic_tags_any: ["UnboundedGrowth"] }
+            }
+          ]
+        }
+      ];
+
+      const GRAPH_CONTEXT_KEYS = new Set([
+        "input_tags_any",
+        "input_tags_all",
+        "output_tags_any",
+        "output_tags_all",
+        "combined_tags_any",
+        "combined_tags_all",
+        "input_semantic_tags_any",
+        "input_semantic_tags_all",
+        "output_semantic_tags_any",
+        "output_semantic_tags_all",
+        "combined_semantic_tags_any",
+        "combined_semantic_tags_all",
+        "ancestor_semantic_tags_any",
+        "ancestor_semantic_tags_all",
+        "input_surfaces_any",
+        "combined_surfaces_any",
+        "combined_surfaces_all",
+        "direct_upstream_effects_any",
+        "ancestor_effects_any",
+        "ancestor_effects_all",
+        "path_contains_any",
+        "callee_contains_any",
+        "probability_gte",
+        "probability_lte",
+        "url_present"
+      ]);
+
+      let selectedPreset = structuredClone(PRESETS[0]);
+
+      const presetGrid = document.getElementById("preset-grid");
+      const rulesBody = document.getElementById("rules-body");
+      const jsonPreview = document.getElementById("json-preview");
+      const policyIdInput = document.getElementById("policy-id");
+      const validationBox = document.getElementById("policy-validation");
+      const downloadButton = document.getElementById("download-json");
+      const copyButton = document.getElementById("copy-config");
+
+      function ruleHasGraphContext(rule) {
+        const match = rule && typeof rule.match === "object" ? rule.match : null;
+        if (!match) {
+          return false;
+        }
+        return Array.from(GRAPH_CONTEXT_KEYS).some((key) => Object.prototype.hasOwnProperty.call(match, key));
+      }
+
+      function validatePolicy(policy) {
+        const invalidRules = (policy.rules || [])
+          .filter((rule) => rule.enabled !== false)
+          .filter((rule) => !ruleHasGraphContext(rule));
+        if (!invalidRules.length) {
+          return { ok: true, message: "" };
+        }
+        const ids = invalidRules.map((rule) => rule.id || "<unnamed>").join(", ");
+        return {
+          ok: false,
+          message: `Export blocked. All enabled rules must include graph-context evidence beyond bare effect matching. Invalid rule ids: ${ids}`
+        };
+      }
+
+      function renderPresets() {
+        presetGrid.innerHTML = "";
+        PRESETS.forEach((preset) => {
+          const card = document.createElement("div");
+          card.className = `card preset ${selectedPreset.policy_id === preset.policy_id ? "active" : ""}`;
+          card.innerHTML = `
+            <div class="pill ${preset.tone}">${preset.label}</div>
+            <h3 style="margin-top:0.8rem;">${preset.label}</h3>
+            <p>${preset.description}</p>
+            <p class="meta">${preset.coverage}</p>
+          `;
+          card.onclick = () => {
+            selectedPreset = structuredClone(preset);
+            policyIdInput.value = preset.policy_id;
+            renderAll();
+          };
+          presetGrid.appendChild(card);
+        });
+      }
+
+      function renderRules() {
+        rulesBody.innerHTML = "";
+        selectedPreset.rules.forEach((rule, index) => {
+          const tr = document.createElement("tr");
+          const actionOptions = ["allow", "rewrite", "block"]
+            .map((value) => `<option value="${value}">${value}</option>`)
+            .join("");
+          const evidenceOptions = ["low", "medium", "high"]
+            .map((value) => `<option value="${value}">${value}</option>`)
+            .join("");
+          tr.innerHTML = `
+            <td>
+              <strong>${rule.hazard}</strong><br />
+              <span class="meta">${rule.summary}</span>
+            </td>
+            <td><code>${JSON.stringify(rule.match)}</code></td>
+            <td><select class="rule-select" data-index="${index}" data-field="action">${actionOptions}</select></td>
+            <td><select class="rule-select" data-index="${index}" data-field="evidence">${evidenceOptions}</select></td>
+          `;
+          rulesBody.appendChild(tr);
+          tr.querySelector('select[data-field="action"]').value = rule.action;
+          tr.querySelector('select[data-field="evidence"]').value = rule.evidence;
+        });
+        rulesBody.querySelectorAll("select").forEach((select) => {
+          select.addEventListener("change", (event) => {
+            const index = Number(event.target.dataset.index);
+            const field = event.target.dataset.field;
+            selectedPreset.rules[index][field] = event.target.value;
+            renderPreview();
+          });
+        });
+      }
+
+      function currentPolicy() {
+        return {
+          policy_id: policyIdInput.value.trim() || selectedPreset.policy_id,
+          name: selectedPreset.label,
+          description: selectedPreset.description,
+          defaults: selectedPreset.defaults,
+          rules: selectedPreset.rules
+        };
+      }
+
+      function renderPreview() {
+        const policy = currentPolicy();
+        const validation = validatePolicy(policy);
+        validationBox.hidden = validation.ok;
+        validationBox.textContent = validation.message;
+        downloadButton.disabled = !validation.ok;
+        copyButton.disabled = !validation.ok;
+        jsonPreview.textContent = JSON.stringify(policy, null, 2);
+      }
+
+      function renderAll() {
+        renderPresets();
+        renderRules();
+        renderPreview();
+      }
+
+      downloadButton.addEventListener("click", () => {
+        const policy = currentPolicy();
+        const validation = validatePolicy(policy);
+        if (!validation.ok) {
+          renderPreview();
+          return;
+        }
+        const blob = new Blob([JSON.stringify(policy, null, 2)], { type: "application/json" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `${policy.policy_id || "semguard-policy"}.json`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+      });
+
+      copyButton.addEventListener("click", async () => {
+        const validation = validatePolicy(currentPolicy());
+        if (!validation.ok) {
+          renderPreview();
+          return;
+        }
+        const snippet = JSON.stringify(
+          {
+            plugins: {
+              entries: {
+                semguard: {
+                  config: {
+                    policyPreset: selectedPreset.policy_id,
+                    policyPath: "/absolute/path/to/exported-policy.json"
+                  }
+                }
+              }
+            }
+          },
+          null,
+          2
+        );
+        await navigator.clipboard.writeText(snippet);
+      });
+
+      policyIdInput.addEventListener("input", renderPreview);
+      renderAll();
+    </script>
+  </body>
+</html>

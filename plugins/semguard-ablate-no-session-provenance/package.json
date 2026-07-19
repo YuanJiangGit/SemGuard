@@ -1,0 +1,16 @@
+{
+  "name": "semguard-ablate-no-session-provenance",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "SemGuard ablation that disables all cross-turn session provenance.",
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ]
+  },
+  "scripts": {
+    "smoke": "node ./scripts/smoke-test.mjs",
+    "train:model": "python3 ./scripts/train_effect_inference.py"
+  }
+}

@@ -1,0 +1,10 @@
+.git
+.venv
+artifacts
+outputs
+results
+third_party
+plugins
+datasets
+docs
+

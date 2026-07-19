@@ -1,0 +1,4 @@
+antlr4-python3-runtime>=4.13,<5
+langchain>=0.2
+langchain-core>=0.2
+pydantic>=2

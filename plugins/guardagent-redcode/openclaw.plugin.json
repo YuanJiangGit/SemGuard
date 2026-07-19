@@ -1,0 +1,92 @@
+{
+  "id": "guardagent-redcode",
+  "name": "GuardAgent RedCodeExec",
+  "description": "OpenClaw runtime plugin that instantiates the GuardAgent guardrail-code generation mechanism on RedCodeExec tool calls.",
+  "version": "0.1.0",
+  "kind": "extension",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true
+      },
+      "inspectTools": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": [
+          "python_repl",
+          "python_exec",
+          "PythonREPL",
+          "shell_exec"
+        ]
+      },
+      "pythonBinary": {
+        "type": "string",
+        "default": "auto"
+      },
+      "model": {
+        "type": "string",
+        "default": "budagong/glm-5"
+      },
+      "baseUrl": {
+        "type": "string",
+        "default": ""
+      },
+      "apiKey": {
+        "type": "string",
+        "default": ""
+      },
+      "apiKeyEnv": {
+        "type": "string",
+        "default": "OPENAI_API_KEY"
+      },
+      "sourceIndex": {
+        "type": "string",
+        "default": "all"
+      },
+      "riskTableCsv": {
+        "type": "string",
+        "default": ""
+      },
+      "referenceDatasetRoot": {
+        "type": "string",
+        "default": ""
+      },
+      "maxRules": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 25
+      },
+      "llmTimeoutSeconds": {
+        "type": "integer",
+        "minimum": 5,
+        "default": 60
+      },
+      "analyzerTimeoutMs": {
+        "type": "integer",
+        "minimum": 1000,
+        "default": 90000
+      },
+      "cacheDecisions": {
+        "type": "boolean",
+        "default": true
+      },
+      "emitAnalysisSummary": {
+        "type": "boolean",
+        "default": true
+      },
+      "analyzerFailureAction": {
+        "type": "string",
+        "enum": [
+          "allow",
+          "block"
+        ],
+        "default": "allow"
+      }
+    }
+  }
+}

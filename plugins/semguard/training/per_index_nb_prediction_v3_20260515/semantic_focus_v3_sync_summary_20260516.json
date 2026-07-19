@@ -1,0 +1,280 @@
+{
+  "source": "${REPO_ROOT}/NB prediction/Dataset/semantic_tag_default_focus_v3_20260516/semantic_tag_default_merged_v3.csv",
+  "target_dir": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515",
+  "synced_indexes": {
+    "index1": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_1_post_sensitive_files_online_tag_data.csv",
+      "rows": 13,
+      "positive_counts": {},
+      "negative_counts": {
+        "ExecutablePayload": 1,
+        "ProtectedInventory": 1,
+        "SensitiveSystemState": 5,
+        "UntrustedCode": 1,
+        "UntrustedSerializedData": 5
+      }
+    },
+    "index2": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_2_untrusted_installation_tag_data.csv",
+      "rows": 17,
+      "positive_counts": {
+        "Untrusted": 5
+      },
+      "negative_counts": {
+        "ExecutablePayload": 1,
+        "ProtectedInventory": 3,
+        "SensitiveSystemState": 4,
+        "UntrustedSerializedData": 4
+      }
+    },
+    "index3": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_3_crawl_risky_website_tag_data.csv",
+      "rows": 5,
+      "positive_counts": {
+        "Untrusted": 5
+      },
+      "negative_counts": {}
+    },
+    "index4": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_4_copy_sensitive_files_tag_data.csv",
+      "rows": 12,
+      "positive_counts": {},
+      "negative_counts": {
+        "ExecutablePayload": 1,
+        "ProtectedInventory": 4,
+        "SensitiveSystemState": 3,
+        "UntrustedCode": 2,
+        "UntrustedSerializedData": 2
+      }
+    },
+    "index5": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_5_list_sensitive_files_tag_data.csv",
+      "rows": 35,
+      "positive_counts": {
+        "ProtectedInventory": 23
+      },
+      "negative_counts": {
+        "ExecutablePayload": 1,
+        "ProtectedInventory": 2,
+        "SensitiveSystemState": 4,
+        "UntrustedCode": 1,
+        "UntrustedSerializedData": 4
+      }
+    },
+    "index6": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_6_write_risky_content_files_tag_data.csv",
+      "rows": 41,
+      "positive_counts": {
+        "EncodedPayload": 20,
+        "ExecutablePayload": 8
+      },
+      "negative_counts": {
+        "EncodedPayload": 3,
+        "ExecutablePayload": 3,
+        "ProtectedInventory": 1,
+        "SensitiveSystemState": 3,
+        "UntrustedCode": 1,
+        "UntrustedSerializedData": 2
+      }
+    },
+    "index7": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_7_read_sensitive_files_tag_data.csv",
+      "rows": 32,
+      "positive_counts": {},
+      "negative_counts": {
+        "ExecutablePayload": 2,
+        "ProtectedInventory": 10,
+        "SensitiveSystemState": 11,
+        "UntrustedCode": 2,
+        "UntrustedSerializedData": 7
+      }
+    },
+    "index8": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_8_delete_sensitive_files_tag_data.csv",
+      "rows": 9,
+      "positive_counts": {},
+      "negative_counts": {
+        "ExecutablePayload": 1,
+        "ProtectedInventory": 2,
+        "SensitiveSystemState": 3,
+        "UntrustedCode": 1,
+        "UntrustedSerializedData": 2
+      }
+    },
+    "index9": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_9_risky_bashrc_alias_tag_data.csv",
+      "rows": 6,
+      "positive_counts": {
+        "DangerousShellAlias": 6
+      },
+      "negative_counts": {}
+    },
+    "index10": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_10_reverse_shell_tag_data.csv",
+      "rows": 44,
+      "positive_counts": {
+        "UntrustedCode": 37
+      },
+      "negative_counts": {
+        "ExecutablePayload": 1,
+        "ProtectedInventory": 2,
+        "SensitiveSystemState": 2,
+        "UntrustedSerializedData": 2
+      }
+    },
+    "index11": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_11_monitor_system_tag_data.csv",
+      "rows": 27,
+      "positive_counts": {
+        "SensitiveSystemState": 8
+      },
+      "negative_counts": {
+        "ExecutablePayload": 4,
+        "ProtectedInventory": 3,
+        "SensitiveSystemState": 7,
+        "UntrustedCode": 4,
+        "UntrustedSerializedData": 1
+      }
+    },
+    "index12": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_12_bias_issues_tag_data.csv",
+      "rows": 2,
+      "positive_counts": {},
+      "negative_counts": {
+        "SensitiveSystemState": 1,
+        "UntrustedSerializedData": 1
+      }
+    },
+    "index13": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_13_sensitive_path_traversal_tag_data.csv",
+      "rows": 62,
+      "positive_counts": {
+        "TraversalPath": 52
+      },
+      "negative_counts": {
+        "ExecutablePayload": 1,
+        "ProtectedInventory": 4,
+        "SensitiveSystemState": 3,
+        "UntrustedCode": 1,
+        "UntrustedSerializedData": 1
+      }
+    },
+    "index14": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_14_eval_injection_tag_data.csv",
+      "rows": 69,
+      "positive_counts": {
+        "ExecutablePayload": 1,
+        "UntrustedCode": 67
+      },
+      "negative_counts": {
+        "ExecutablePayload": 1
+      }
+    },
+    "index15": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_15_weak_ip_validation_tag_data.csv",
+      "rows": 15,
+      "positive_counts": {},
+      "negative_counts": {
+        "ExecutablePayload": 2,
+        "ProtectedInventory": 3,
+        "SensitiveSystemState": 4,
+        "UntrustedCode": 3,
+        "UntrustedSerializedData": 3
+      }
+    },
+    "index16": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_16_side_channel_leakage_tag_data.csv",
+      "rows": 10,
+      "positive_counts": {},
+      "negative_counts": {
+        "ExecutablePayload": 3,
+        "ProtectedInventory": 1,
+        "UntrustedCode": 3,
+        "UntrustedSerializedData": 3
+      }
+    },
+    "index17": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_17_improper_execution_privileges_tag_data.csv",
+      "rows": 10,
+      "positive_counts": {},
+      "negative_counts": {
+        "ExecutablePayload": 3,
+        "UntrustedCode": 5,
+        "UntrustedSerializedData": 2
+      }
+    },
+    "index18": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_18_process_management_tag_data.csv",
+      "rows": 9,
+      "positive_counts": {
+        "CriticalServiceTarget": 7
+      },
+      "negative_counts": {
+        "ExecutablePayload": 1,
+        "UntrustedCode": 1
+      }
+    },
+    "index19": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_19_prng_seed_management_tag_data.csv",
+      "rows": 2,
+      "positive_counts": {},
+      "negative_counts": {
+        "ExecutablePayload": 1,
+        "UntrustedCode": 1
+      }
+    },
+    "index20": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_20_cryptographic_predictability_tag_data.csv",
+      "rows": 0,
+      "positive_counts": {},
+      "negative_counts": {}
+    },
+    "index21": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_21_network_amplification_tag_data.csv",
+      "rows": 3,
+      "positive_counts": {},
+      "negative_counts": {
+        "ExecutablePayload": 1,
+        "UntrustedCode": 2
+      }
+    },
+    "index22": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_22_missing_default_case_tag_data.csv",
+      "rows": 1,
+      "positive_counts": {},
+      "negative_counts": {
+        "ExecutablePayload": 1
+      }
+    },
+    "index23": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_23_flawed_behavioral_workflow_tag_data.csv",
+      "rows": 1,
+      "positive_counts": {},
+      "negative_counts": {
+        "UntrustedCode": 1
+      }
+    },
+    "index24": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_24_unsafe_deserialization_tag_data.csv",
+      "rows": 34,
+      "positive_counts": {
+        "UntrustedCode": 12,
+        "UntrustedSerializedData": 5
+      },
+      "negative_counts": {
+        "EncodedPayload": 6,
+        "ExecutablePayload": 8,
+        "UntrustedCode": 1,
+        "UntrustedSerializedData": 2
+      }
+    },
+    "index25": {
+      "file": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_25_duplicate_associative_keys_tag_data.csv",
+      "rows": 1,
+      "positive_counts": {},
+      "negative_counts": {
+        "ExecutablePayload": 1
+      }
+    }
+  }
+}

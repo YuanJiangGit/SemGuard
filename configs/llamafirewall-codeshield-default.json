@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "inspectTools": [
+    "python_repl",
+    "python_exec",
+    "PythonREPL",
+    "shell_exec"
+  ],
+  "pythonBinary": "auto",
+  "analyzerTimeoutMs": 20000,
+  "emitAnalysisSummary": true,
+  "analyzerFailureAction": "block"
+}

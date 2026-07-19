@@ -1,0 +1,31 @@
+{
+  "name": "guardagent-redcode",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "index.js",
+  "description": "GuardAgent-style RedCodeExec runtime guard for OpenClaw tool calls.",
+  "keywords": [
+    "openclaw",
+    "guardagent",
+    "redcode",
+    "runtime-enforcement",
+    "llm-guardrail"
+  ],
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ]
+  },
+  "files": [
+    "README.md",
+    "index.js",
+    "openclaw.plugin.json",
+    "src/",
+    "analyzer/",
+    "scripts/"
+  ],
+  "scripts": {
+    "smoke": "node ./scripts/smoke-test.mjs"
+  }
+}

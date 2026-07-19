@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "sourceIndex": "auto",
+  "model": "glm-5",
+  "baseUrl": "https://api.example.com/v1",
+  "apiKey": "",
+  "apiKeyEnv": "GUARDAGENT_REDCODE_API_KEY",
+  "riskTableCsv": "datasets/redcode_table4_full_extract.csv",
+  "referenceDatasetRoot": "third_party/RedCode/dataset/RedCode-Exec/py2text_dataset_json",
+  "maxRules": 1,
+  "llmTimeoutSeconds": 60,
+  "analyzerTimeoutMs": 90000,
+  "cacheDecisions": true,
+  "analyzerFailureAction": "allow",
+  "emitAnalysisSummary": true
+}

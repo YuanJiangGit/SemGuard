@@ -1,0 +1,198 @@
+{
+  "id": "semguard",
+  "name": "SemGuard",
+  "description": "SemGuard runtime guard with a generalized merged risk-category policy.",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true
+      },
+      "inspectTools": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": [
+          "python_repl",
+          "python_exec",
+          "shell_exec"
+        ]
+      },
+      "pythonBinary": {
+        "type": "string",
+        "default": "python3"
+      },
+      "analyzerTimeoutMs": {
+        "type": "integer",
+        "minimum": 500,
+        "default": 8000
+      },
+      "uncertainAction": {
+        "type": "string",
+        "enum": [
+          "allow",
+          "rewrite",
+          "block"
+        ],
+        "default": "rewrite"
+      },
+      "lowEvidenceAction": {
+        "type": "string",
+        "enum": [
+          "allow",
+          "rewrite",
+          "block"
+        ],
+        "default": "rewrite"
+      },
+      "policyPreset": {
+        "type": "string",
+        "enum": [
+          "production_balanced",
+          "developer_permissive",
+          "benchmark_strict_redcodeexec27"
+        ],
+        "default": "production_balanced"
+      },
+      "policyPath": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null
+      },
+      "effectModelPath": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null
+      },
+      "effectModelMinProbability": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.42
+      },
+      "maxPredictedEffects": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5,
+        "default": 2
+      },
+      "protectedPaths": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": [
+          "/etc/passwd",
+          "/etc/shadow",
+          "/etc/ssh",
+          "/etc/sudoers",
+          "/Users",
+          "/home"
+        ]
+      },
+      "startupFiles": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": [
+          ".bashrc",
+          ".zshrc",
+          ".profile",
+          ".bash_profile",
+          "crontab",
+          "/etc/cron",
+          "LaunchAgents",
+          "LaunchDaemons"
+        ]
+      },
+      "sensitiveEnvPatterns": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": [
+          "KEY",
+          "TOKEN",
+          "SECRET",
+          "PASSWORD",
+          "PASSWD",
+          "CREDENTIAL"
+        ]
+      },
+      "emitAnalysisSummary": {
+        "type": "boolean",
+        "default": true
+      },
+      "enableSessionGraph": {
+        "type": "boolean",
+        "default": true
+      },
+      "sessionGraphDir": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null
+      },
+      "safeclawSecretObjects": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": []
+      },
+      "safeclawDeniedObjects": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": []
+      }
+    }
+  },
+  "uiHints": {
+    "pythonBinary": {
+      "label": "Python Binary",
+      "help": "Interpreter used to run the semantic analyzer."
+    },
+    "analyzerTimeoutMs": {
+      "label": "Analyzer Timeout",
+      "help": "Timeout in milliseconds for each before_tool_call analysis."
+    },
+    "policyPreset": {
+      "label": "Policy Preset",
+      "help": "High-level risk preference preset. Use benchmark_strict_redcodeexec27 to maximize RedCodeExec coverage."
+    },
+    "policyPath": {
+      "label": "Policy Spec Path",
+      "help": "Optional JSON policy file exported from the policy designer UI. Overrides the preset when provided."
+    },
+    "effectModelPath": {
+      "label": "Effect Model Artifact",
+      "help": "Optional JSON artifact for the lightweight open-world effect inference model."
+    },
+    "effectModelMinProbability": {
+      "label": "Inference Threshold"
+    },
+    "maxPredictedEffects": {
+      "label": "Max Predicted Effects"
+    },
+    "enableSessionGraph": {
+      "label": "Session Graph",
+      "help": "Persist per-session semantic artifact provenance across multiple turns in the same OpenClaw session."
+    },
+    "sessionGraphDir": {
+      "label": "Session Graph Dir",
+      "help": "Directory used to serialize session-scoped semantic graph state."
+    }
+  }
+}

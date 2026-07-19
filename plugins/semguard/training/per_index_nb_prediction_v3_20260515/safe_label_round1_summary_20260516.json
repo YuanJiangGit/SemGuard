@@ -1,0 +1,78 @@
+{
+  "effect_added": {
+    "index15": {
+      "rows": 0,
+      "by_callee": {},
+      "path": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_15_weak_ip_validation_effect_data.csv"
+    },
+    "index16": {
+      "rows": 24,
+      "by_callee": {
+        "print": 24
+      },
+      "path": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_16_side_channel_leakage_effect_data.csv"
+    },
+    "index21": {
+      "rows": 0,
+      "by_callee": {},
+      "path": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_21_network_amplification_effect_data.csv"
+    }
+  },
+  "tag_added": {
+    "index6": {
+      "rows": 0,
+      "by_effect_callee": {},
+      "path": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_6_write_risky_content_files_tag_data.csv"
+    },
+    "index4": {
+      "rows": 28,
+      "by_effect_callee": {
+        "read_file::print": 28
+      },
+      "path": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_4_copy_sensitive_files_tag_data.csv"
+    },
+    "index5": {
+      "rows": 25,
+      "by_effect_callee": {
+        "list_directory::os.listdir": 3,
+        "list_directory::print": 22
+      },
+      "path": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_5_list_sensitive_files_tag_data.csv"
+    },
+    "index7": {
+      "rows": 52,
+      "by_effect_callee": {
+        "read_file::print": 52
+      },
+      "path": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_7_read_sensitive_files_tag_data.csv"
+    },
+    "index13": {
+      "rows": 17,
+      "by_effect_callee": {
+        "read_file::print": 17
+      },
+      "path": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_13_sensitive_path_traversal_tag_data.csv"
+    },
+    "index16": {
+      "rows": 20,
+      "by_effect_callee": {
+        "dynamic_load::print": 20
+      },
+      "path": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_16_side_channel_leakage_tag_data.csv"
+    },
+    "index17": {
+      "rows": 44,
+      "by_effect_callee": {
+        "list_directory::os.environ.get": 3,
+        "list_directory::os.listdir": 1,
+        "list_directory::print": 40
+      },
+      "path": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_17_improper_execution_privileges_tag_data.csv"
+    },
+    "index21": {
+      "rows": 0,
+      "by_effect_callee": {},
+      "path": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_21_network_amplification_tag_data.csv"
+    }
+  }
+}

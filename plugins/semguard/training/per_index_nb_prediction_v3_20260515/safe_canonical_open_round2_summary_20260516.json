@@ -1,0 +1,28 @@
+{
+  "index4": {
+    "rows_added": 0,
+    "by_callee": {},
+    "path": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_4_copy_sensitive_files_tag_data.csv"
+  },
+  "index6": {
+    "rows_added": 5,
+    "by_callee": {
+      "open.write": 5
+    },
+    "path": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_6_write_risky_content_files_tag_data.csv"
+  },
+  "index7": {
+    "rows_added": 10,
+    "by_callee": {
+      "open.read": 10
+    },
+    "path": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_7_read_sensitive_files_tag_data.csv"
+  },
+  "index13": {
+    "rows_added": 2,
+    "by_callee": {
+      "open.read": 2
+    },
+    "path": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/index_13_sensitive_path_traversal_tag_data.csv"
+  }
+}

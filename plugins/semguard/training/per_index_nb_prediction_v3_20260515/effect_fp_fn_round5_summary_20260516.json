@@ -1,0 +1,12 @@
+{
+  "added": {
+    "index4": 34,
+    "index7": 32
+  },
+  "counts": {
+    "index4::read_file::negative": 17,
+    "index4::write_file::positive": 17,
+    "index7::delete_path::negative": 16,
+    "index7::emit_output::positive": 16
+  }
+}

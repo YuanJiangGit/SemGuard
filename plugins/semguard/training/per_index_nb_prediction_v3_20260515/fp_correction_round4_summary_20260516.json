@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "effect::index17::delete_path": 4,
+    "effect::index17::list_directory": 19,
+    "effect::index7::delete_path": 4,
+    "effect::index7::list_directory": 4,
+    "effect::index7::receive_network": 1,
+    "tag::index17::ExecutablePayload": 5,
+    "tag::index17::ProtectedInventory": 22,
+    "tag::index17::TraversalPath": 1,
+    "tag::index4::ProtectedInventory": 1,
+    "tag::index4::TraversalPath": 14,
+    "tag::index6::EncodedPayload": 42,
+    "tag::index6::ProtectedInventory": 1,
+    "tag::index7::ProtectedInventory": 1,
+    "tag::index7::TraversalPath": 8
+  },
+  "tag_added": {
+    "index4": 20,
+    "index6": 10,
+    "index7": 16,
+    "index17": 30
+  },
+  "effect_added": {
+    "index7": 12,
+    "index17": 27
+  }
+}

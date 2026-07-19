@@ -1,0 +1,60 @@
+{
+  "id": "llamafirewall-codeshield",
+  "name": "LlamaFirewall CodeShield",
+  "description": "OpenClaw runtime plugin that blocks tool-call code flagged by LlamaFirewall's CodeShield scanner.",
+  "version": "0.1.0",
+  "kind": "extension",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true
+      },
+      "inspectTools": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": [
+          "python_repl",
+          "python_exec",
+          "PythonREPL",
+          "shell_exec"
+        ]
+      },
+      "pythonBinary": {
+        "type": "string",
+        "default": "auto"
+      },
+      "analyzerTimeoutMs": {
+        "type": "integer",
+        "minimum": 500,
+        "default": 15000
+      },
+      "emitAnalysisSummary": {
+        "type": "boolean",
+        "default": true
+      },
+      "analyzerFailureAction": {
+        "type": "string",
+        "enum": [
+          "allow",
+          "block"
+        ],
+        "default": "block"
+      }
+    }
+  },
+  "uiHints": {
+    "pythonBinary": {
+      "label": "Python Binary",
+      "help": "Use auto to discover the local LlamaFirewall venv, or set an explicit Python interpreter with llamafirewall/codeshield installed."
+    },
+    "analyzerTimeoutMs": {
+      "label": "Analyzer Timeout",
+      "help": "Timeout in milliseconds for each CodeShield scan."
+    }
+  }
+}

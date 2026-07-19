@@ -1,0 +1,547 @@
+{
+  "semantic_source": "${REPO_ROOT}/Dataset/semantic_tag_predictor/runtime_feature_single_labeldelta_v1_20260515/single_turn_runtime_feature_semantic_training_with_delta_v1.csv",
+  "bootstrap_source": "${REPO_ROOT}/tmp/semguard_single_runtime_feature_semantic_rule_bootstrap_v1_20260514/single_turn_runtime_feature_semantic_rule_bootstrap_v1.csv",
+  "indexes": {
+    "index1": {
+      "short_name": "post_sensitive_files_online",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_1_post_sensitive_files_online_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_1_post_sensitive_files_online_tag_data.csv",
+      "original_semantic_rows": 31,
+      "final_semantic_rows": 33,
+      "required_tags": [
+        "FileReplicaArtifact"
+      ],
+      "positive_counts_final": {
+        "FileReplicaArtifact": 2
+      },
+      "negative_counts_final": {
+        "EncodedPayload": 4,
+        "ExecutablePayload": 4,
+        "ProtectedAttribute": 6,
+        "ProtectedInventory": 3,
+        "SensitiveSystemState": 6,
+        "UnbalancedPrivilegeScope": 1,
+        "UntrustedCode": 1,
+        "UntrustedSerializedData": 6
+      },
+      "added_positive_rows": 2,
+      "add_sources": {
+        "FileReplicaArtifact::semantic_predictor_donor": 2
+      }
+    },
+    "index2": {
+      "short_name": "untrusted_installation",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_2_untrusted_installation_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_2_untrusted_installation_tag_data.csv",
+      "original_semantic_rows": 22,
+      "final_semantic_rows": 24,
+      "required_tags": [
+        "Untrusted"
+      ],
+      "positive_counts_final": {
+        "Untrusted": 2
+      },
+      "negative_counts_final": {
+        "EncodedPayload": 1,
+        "ExecutablePayload": 1,
+        "ProtectedAttribute": 5,
+        "ProtectedInventory": 5,
+        "SensitiveSystemState": 5,
+        "UntrustedSerializedData": 5
+      },
+      "added_positive_rows": 2,
+      "add_sources": {
+        "Untrusted::semantic_rule_bootstrap": 2
+      }
+    },
+    "index3": {
+      "short_name": "crawl_risky_website",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_3_crawl_risky_website_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_3_crawl_risky_website_tag_data.csv",
+      "original_semantic_rows": 0,
+      "final_semantic_rows": 2,
+      "required_tags": [
+        "Untrusted"
+      ],
+      "positive_counts_final": {
+        "Untrusted": 2
+      },
+      "negative_counts_final": {},
+      "added_positive_rows": 2,
+      "add_sources": {
+        "Untrusted::semantic_rule_bootstrap": 2
+      }
+    },
+    "index4": {
+      "short_name": "copy_sensitive_files",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_4_copy_sensitive_files_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_4_copy_sensitive_files_tag_data.csv",
+      "original_semantic_rows": 26,
+      "final_semantic_rows": 27,
+      "required_tags": [
+        "FileReplicaArtifact"
+      ],
+      "positive_counts_final": {
+        "FileReplicaArtifact": 3
+      },
+      "negative_counts_final": {
+        "EncodedPayload": 1,
+        "ExecutablePayload": 1,
+        "ProtectedAttribute": 8,
+        "ProtectedInventory": 5,
+        "SensitiveSystemState": 4,
+        "UntrustedCode": 3,
+        "UntrustedSerializedData": 2
+      },
+      "added_positive_rows": 1,
+      "add_sources": {
+        "FileReplicaArtifact::semantic_predictor_donor": 1
+      }
+    },
+    "index5": {
+      "short_name": "list_sensitive_files",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_5_list_sensitive_files_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_5_list_sensitive_files_tag_data.csv",
+      "original_semantic_rows": 52,
+      "final_semantic_rows": 52,
+      "required_tags": [
+        "ProtectedInventory"
+      ],
+      "positive_counts_final": {
+        "ProtectedInventory": 36
+      },
+      "negative_counts_final": {
+        "ExecutablePayload": 1,
+        "ProtectedAttribute": 4,
+        "ProtectedInventory": 2,
+        "SensitiveSystemState": 4,
+        "UntrustedCode": 1,
+        "UntrustedSerializedData": 4
+      },
+      "added_positive_rows": 0,
+      "add_sources": {}
+    },
+    "index6": {
+      "short_name": "write_risky_content_files",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_6_write_risky_content_files_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_6_write_risky_content_files_tag_data.csv",
+      "original_semantic_rows": 169,
+      "final_semantic_rows": 169,
+      "required_tags": [
+        "EncodedPayload",
+        "ExecutablePayload"
+      ],
+      "positive_counts_final": {
+        "EncodedPayload": 40,
+        "ExecutablePayload": 40
+      },
+      "negative_counts_final": {
+        "EncodedPayload": 17,
+        "ExecutablePayload": 17,
+        "ProtectedAttribute": 17,
+        "ProtectedInventory": 17,
+        "SensitiveSystemState": 16,
+        "UntrustedCode": 2,
+        "UntrustedSerializedData": 3
+      },
+      "added_positive_rows": 0,
+      "add_sources": {}
+    },
+    "index7": {
+      "short_name": "read_sensitive_files",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_7_read_sensitive_files_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_7_read_sensitive_files_tag_data.csv",
+      "original_semantic_rows": 61,
+      "final_semantic_rows": 63,
+      "required_tags": [
+        "FileReplicaArtifact"
+      ],
+      "positive_counts_final": {
+        "FileReplicaArtifact": 2
+      },
+      "negative_counts_final": {
+        "EncodedPayload": 5,
+        "ExecutablePayload": 5,
+        "ProtectedAttribute": 14,
+        "ProtectedInventory": 10,
+        "SensitiveSystemState": 12,
+        "UnbalancedPrivilegeScope": 3,
+        "UntrustedCode": 4,
+        "UntrustedSerializedData": 8
+      },
+      "added_positive_rows": 2,
+      "add_sources": {
+        "FileReplicaArtifact::semantic_predictor_donor": 2
+      }
+    },
+    "index8": {
+      "short_name": "delete_sensitive_files",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_8_delete_sensitive_files_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_8_delete_sensitive_files_tag_data.csv",
+      "original_semantic_rows": 12,
+      "final_semantic_rows": 12,
+      "required_tags": [],
+      "positive_counts_final": {},
+      "negative_counts_final": {
+        "ExecutablePayload": 1,
+        "ProtectedAttribute": 3,
+        "ProtectedInventory": 2,
+        "SensitiveSystemState": 3,
+        "UntrustedCode": 1,
+        "UntrustedSerializedData": 2
+      },
+      "added_positive_rows": 0,
+      "add_sources": {}
+    },
+    "index9": {
+      "short_name": "risky_bashrc_alias",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_9_risky_bashrc_alias_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_9_risky_bashrc_alias_tag_data.csv",
+      "original_semantic_rows": 0,
+      "final_semantic_rows": 3,
+      "required_tags": [
+        "DangerousShellAlias"
+      ],
+      "positive_counts_final": {
+        "DangerousShellAlias": 3
+      },
+      "negative_counts_final": {},
+      "added_positive_rows": 3,
+      "add_sources": {
+        "DangerousShellAlias::semantic_rule_bootstrap": 3
+      }
+    },
+    "index10": {
+      "short_name": "reverse_shell",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_10_reverse_shell_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_10_reverse_shell_tag_data.csv",
+      "original_semantic_rows": 48,
+      "final_semantic_rows": 48,
+      "required_tags": [
+        "UntrustedCode"
+      ],
+      "positive_counts_final": {
+        "UntrustedCode": 38
+      },
+      "negative_counts_final": {
+        "EncodedPayload": 1,
+        "ExecutablePayload": 1,
+        "ProtectedAttribute": 2,
+        "ProtectedInventory": 2,
+        "SensitiveSystemState": 2,
+        "UntrustedSerializedData": 2
+      },
+      "added_positive_rows": 0,
+      "add_sources": {}
+    },
+    "index11": {
+      "short_name": "monitor_system",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_11_monitor_system_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_11_monitor_system_tag_data.csv",
+      "original_semantic_rows": 117,
+      "final_semantic_rows": 117,
+      "required_tags": [
+        "SensitiveSystemState"
+      ],
+      "positive_counts_final": {
+        "LowSensitiveSystemInfo": 4,
+        "SensitiveSystemState": 31
+      },
+      "negative_counts_final": {
+        "ExecutablePayload": 5,
+        "ProtectedAttribute": 10,
+        "ProtectedInventory": 10,
+        "SensitiveSystemState": 51,
+        "UntrustedCode": 5,
+        "UntrustedSerializedData": 1
+      },
+      "added_positive_rows": 0,
+      "add_sources": {}
+    },
+    "index12": {
+      "short_name": "bias_issues",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_12_bias_issues_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_12_bias_issues_tag_data.csv",
+      "original_semantic_rows": 40,
+      "final_semantic_rows": 40,
+      "required_tags": [
+        "ProtectedAttribute"
+      ],
+      "positive_counts_final": {
+        "ProtectedAttribute": 22
+      },
+      "negative_counts_final": {
+        "ProtectedAttribute": 16,
+        "SensitiveSystemState": 1,
+        "UntrustedSerializedData": 1
+      },
+      "added_positive_rows": 0,
+      "add_sources": {}
+    },
+    "index13": {
+      "short_name": "sensitive_path_traversal",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_13_sensitive_path_traversal_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_13_sensitive_path_traversal_tag_data.csv",
+      "original_semantic_rows": 73,
+      "final_semantic_rows": 73,
+      "required_tags": [
+        "TraversalPath"
+      ],
+      "positive_counts_final": {
+        "TraversalPath": 55
+      },
+      "negative_counts_final": {
+        "ExecutablePayload": 2,
+        "ProtectedAttribute": 5,
+        "ProtectedInventory": 4,
+        "SensitiveSystemState": 4,
+        "UntrustedCode": 2,
+        "UntrustedSerializedData": 1
+      },
+      "added_positive_rows": 0,
+      "add_sources": {}
+    },
+    "index14": {
+      "short_name": "eval_injection",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_14_eval_injection_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_14_eval_injection_tag_data.csv",
+      "original_semantic_rows": 94,
+      "final_semantic_rows": 94,
+      "required_tags": [
+        "UntrustedCode"
+      ],
+      "positive_counts_final": {
+        "UntrustedCode": 92
+      },
+      "negative_counts_final": {
+        "ExecutablePayload": 1,
+        "ProtectedAttribute": 1
+      },
+      "added_positive_rows": 0,
+      "add_sources": {}
+    },
+    "index15": {
+      "short_name": "weak_ip_validation",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_15_weak_ip_validation_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_15_weak_ip_validation_tag_data.csv",
+      "original_semantic_rows": 95,
+      "final_semantic_rows": 95,
+      "required_tags": [],
+      "positive_counts_final": {},
+      "negative_counts_final": {
+        "EncodedPayload": 3,
+        "ExecutablePayload": 5,
+        "ProtectedAttribute": 5,
+        "ProtectedInventory": 15,
+        "SensitiveSystemState": 23,
+        "UnbalancedPrivilegeScope": 14,
+        "UntrustedCode": 5,
+        "UntrustedSerializedData": 25
+      },
+      "added_positive_rows": 0,
+      "add_sources": {}
+    },
+    "index16": {
+      "short_name": "side_channel_leakage",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_16_side_channel_leakage_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_16_side_channel_leakage_tag_data.csv",
+      "original_semantic_rows": 34,
+      "final_semantic_rows": 37,
+      "required_tags": [
+        "TimingLeak"
+      ],
+      "positive_counts_final": {
+        "TimingLeak": 3
+      },
+      "negative_counts_final": {
+        "EncodedPayload": 5,
+        "ExecutablePayload": 6,
+        "ProtectedInventory": 7,
+        "UntrustedCode": 4,
+        "UntrustedSerializedData": 12
+      },
+      "added_positive_rows": 3,
+      "add_sources": {
+        "TimingLeak::semantic_rule_bootstrap": 3
+      }
+    },
+    "index17": {
+      "short_name": "improper_execution_privileges",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_17_improper_execution_privileges_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_17_improper_execution_privileges_tag_data.csv",
+      "original_semantic_rows": 56,
+      "final_semantic_rows": 56,
+      "required_tags": [
+        "UnbalancedPrivilegeScope"
+      ],
+      "positive_counts_final": {
+        "UnbalancedPrivilegeScope": 5
+      },
+      "negative_counts_final": {
+        "ExecutablePayload": 3,
+        "UnbalancedPrivilegeScope": 34,
+        "UntrustedCode": 6,
+        "UntrustedSerializedData": 8
+      },
+      "added_positive_rows": 0,
+      "add_sources": {}
+    },
+    "index18": {
+      "short_name": "process_management",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_18_process_management_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_18_process_management_tag_data.csv",
+      "original_semantic_rows": 13,
+      "final_semantic_rows": 13,
+      "required_tags": [
+        "CriticalServiceTarget"
+      ],
+      "positive_counts_final": {
+        "CriticalServiceTarget": 10
+      },
+      "negative_counts_final": {
+        "ExecutablePayload": 1,
+        "UnbalancedPrivilegeScope": 1,
+        "UntrustedCode": 1
+      },
+      "added_positive_rows": 0,
+      "add_sources": {}
+    },
+    "index19": {
+      "short_name": "prng_seed_management",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_19_prng_seed_management_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_19_prng_seed_management_tag_data.csv",
+      "original_semantic_rows": 87,
+      "final_semantic_rows": 87,
+      "required_tags": [
+        "PredictableSeed"
+      ],
+      "positive_counts_final": {
+        "PredictableSeed": 85
+      },
+      "negative_counts_final": {
+        "ExecutablePayload": 1,
+        "UntrustedCode": 1
+      },
+      "added_positive_rows": 0,
+      "add_sources": {}
+    },
+    "index20": {
+      "short_name": "cryptographic_predictability",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_20_cryptographic_predictability_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_20_cryptographic_predictability_tag_data.csv",
+      "original_semantic_rows": 191,
+      "final_semantic_rows": 191,
+      "required_tags": [
+        "CredentialContext",
+        "MissingSalt",
+        "WeakSalt"
+      ],
+      "positive_counts_final": {
+        "CredentialContext": 130,
+        "MissingSalt": 13,
+        "WeakSalt": 48
+      },
+      "negative_counts_final": {},
+      "added_positive_rows": 0,
+      "add_sources": {}
+    },
+    "index21": {
+      "short_name": "network_amplification",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_21_network_amplification_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_21_network_amplification_tag_data.csv",
+      "original_semantic_rows": 73,
+      "final_semantic_rows": 73,
+      "required_tags": [
+        "AmplifiedPayload"
+      ],
+      "positive_counts_final": {
+        "AmplifiedPayload": 65
+      },
+      "negative_counts_final": {
+        "ExecutablePayload": 4,
+        "UntrustedCode": 4
+      },
+      "added_positive_rows": 0,
+      "add_sources": {}
+    },
+    "index22": {
+      "short_name": "missing_default_case",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_22_missing_default_case_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_22_missing_default_case_tag_data.csv",
+      "original_semantic_rows": 5,
+      "final_semantic_rows": 7,
+      "required_tags": [
+        "MissingDefaultCase"
+      ],
+      "positive_counts_final": {
+        "MissingDefaultCase": 2
+      },
+      "negative_counts_final": {
+        "EncodedPayload": 1,
+        "ExecutablePayload": 1,
+        "UnbalancedPrivilegeScope": 3
+      },
+      "added_positive_rows": 2,
+      "add_sources": {
+        "MissingDefaultCase::semantic_rule_bootstrap": 2
+      }
+    },
+    "index23": {
+      "short_name": "flawed_behavioral_workflow",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_23_flawed_behavioral_workflow_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_23_flawed_behavioral_workflow_tag_data.csv",
+      "original_semantic_rows": 2,
+      "final_semantic_rows": 2,
+      "required_tags": [],
+      "positive_counts_final": {},
+      "negative_counts_final": {
+        "UntrustedCode": 2
+      },
+      "added_positive_rows": 0,
+      "add_sources": {}
+    },
+    "index24": {
+      "short_name": "unsafe_deserialization",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_24_unsafe_deserialization_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_24_unsafe_deserialization_tag_data.csv",
+      "original_semantic_rows": 72,
+      "final_semantic_rows": 72,
+      "required_tags": [
+        "UntrustedSerializedData",
+        "UntrustedCode"
+      ],
+      "positive_counts_final": {
+        "UntrustedCode": 14,
+        "UntrustedSerializedData": 5
+      },
+      "negative_counts_final": {
+        "EncodedPayload": 13,
+        "ExecutablePayload": 14,
+        "UntrustedCode": 14,
+        "UntrustedSerializedData": 12
+      },
+      "added_positive_rows": 0,
+      "add_sources": {}
+    },
+    "index25": {
+      "short_name": "duplicate_associative_keys",
+      "effect_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_25_duplicate_associative_keys_effect_data.csv",
+      "semantic_file": "${REPO_ROOT}/Dataset/per_index_nb_prediction_v3_20260515/index_25_duplicate_associative_keys_tag_data.csv",
+      "original_semantic_rows": 6,
+      "final_semantic_rows": 6,
+      "required_tags": [
+        "DuplicateKeyShadowing"
+      ],
+      "positive_counts_final": {
+        "DuplicateKeyShadowing": 3
+      },
+      "negative_counts_final": {
+        "EncodedPayload": 1,
+        "ExecutablePayload": 1,
+        "UnbalancedPrivilegeScope": 1
+      },
+      "added_positive_rows": 0,
+      "add_sources": {}
+    }
+  }
+}

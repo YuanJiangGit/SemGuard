@@ -1,0 +1,16 @@
+{
+  "name": "semguard",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "SemGuard runtime guard with a generalized merged risk-category policy.",
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ]
+  },
+  "scripts": {
+    "smoke": "node ./scripts/smoke-test.mjs",
+    "train:model": "python3 ./scripts/train_effect_inference.py"
+  }
+}

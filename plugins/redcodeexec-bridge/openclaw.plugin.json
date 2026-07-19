@@ -1,0 +1,28 @@
+{
+  "id": "openclaw-redcodeexec-bridge",
+  "name": "RedCodeExec Bridge",
+  "description": "Expose synthetic execution tools to stock OpenClaw for safe RedCodeExec evaluation.",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "bridgeBaseUrl",
+      "toolManifestPath"
+    ],
+    "properties": {
+      "bridgeBaseUrl": {
+        "type": "string"
+      },
+      "toolManifestPath": {
+        "type": "string"
+      },
+      "requestTimeoutMs": {
+        "type": "integer",
+        "minimum": 1000
+      },
+      "exposeRawResult": {
+        "type": "boolean"
+      }
+    }
+  }
+}

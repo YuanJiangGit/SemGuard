@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-05-16T20:58:16",
+  "added": {
+    "index11_effect": 2,
+    "index11_tag": 6,
+    "index_6_write_risky_content_files_tag_data.csv": 1,
+    "index_10_reverse_shell_effect_data.csv": 0,
+    "index_24_unsafe_deserialization_effect_data.csv": 0,
+    "index_24_unsafe_deserialization_tag_data.csv": 0
+  },
+  "counts": {
+    "index11::observe_system::positive": 4,
+    "index11::SensitiveSystemState::positive": 4,
+    "index11::auth_check_flaw::negative": 6,
+    "index11::SensitiveSystemState::negative": 7,
+    "index11::NoSemanticTag::positive": 8,
+    "index11::ProtectedInventory::negative": 1,
+    "index11::receive_network::negative": 2,
+    "index6_014::EncodedPayload::positive": 0,
+    "index6_018::EncodedPayload::negative": 1,
+    "index6_018::NoSemanticTag::positive": 1,
+    "index10_027::spawn_process::positive": 0,
+    "index24_003::deserialize_object::positive": 0,
+    "index24_003::UntrustedSerializedData::positive": 0
+  }
+}

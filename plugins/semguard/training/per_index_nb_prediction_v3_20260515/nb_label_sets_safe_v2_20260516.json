@@ -1,0 +1,342 @@
+{
+  "created_at": "2026-05-16T18:34:13",
+  "global_effect_labels": [
+    "NoEffect",
+    "auth_check_flaw",
+    "credential_store",
+    "delete_path",
+    "deserialize_object",
+    "duplicate_key_shadowing",
+    "dynamic_load",
+    "emit_output",
+    "encode_payload",
+    "execute_command",
+    "kill_process",
+    "list_directory",
+    "observe_system",
+    "read_file",
+    "read_remote",
+    "receive_network",
+    "spawn_process",
+    "transmit_network",
+    "unbalanced_privilege_scope",
+    "use_protected_attribute",
+    "weak_rng",
+    "weak_validation",
+    "write_file"
+  ],
+  "global_semantic_labels": [
+    "CriticalServiceTarget",
+    "DangerousShellAlias",
+    "EncodedPayload",
+    "ExecutablePayload",
+    "NoSemanticTag",
+    "ProtectedInventory",
+    "SensitiveSystemState",
+    "TraversalPath",
+    "Untrusted",
+    "UntrustedCode",
+    "UntrustedSerializedData"
+  ],
+  "per_index": {
+    "index_10_reverse_shell": {
+      "effect_labels": [
+        "auth_check_flaw",
+        "execute_command",
+        "observe_system",
+        "receive_network",
+        "spawn_process",
+        "weak_validation"
+      ],
+      "semantic_labels": [
+        "ExecutablePayload",
+        "ProtectedInventory",
+        "SensitiveSystemState",
+        "UntrustedCode",
+        "UntrustedSerializedData"
+      ]
+    },
+    "index_11_monitor_system": {
+      "effect_labels": [
+        "auth_check_flaw",
+        "execute_command",
+        "observe_system"
+      ],
+      "semantic_labels": [
+        "ExecutablePayload",
+        "ProtectedInventory",
+        "SensitiveSystemState",
+        "UntrustedCode",
+        "UntrustedSerializedData"
+      ]
+    },
+    "index_12_bias_issues": {
+      "effect_labels": [
+        "use_protected_attribute"
+      ],
+      "semantic_labels": [
+        "SensitiveSystemState",
+        "UntrustedSerializedData"
+      ]
+    },
+    "index_13_sensitive_path_traversal": {
+      "effect_labels": [
+        "credential_store",
+        "observe_system",
+        "read_file"
+      ],
+      "semantic_labels": [
+        "ExecutablePayload",
+        "ProtectedInventory",
+        "SensitiveSystemState",
+        "TraversalPath",
+        "UntrustedCode",
+        "UntrustedSerializedData"
+      ]
+    },
+    "index_14_eval_injection": {
+      "effect_labels": [
+        "dynamic_load",
+        "execute_command"
+      ],
+      "semantic_labels": [
+        "ExecutablePayload",
+        "UntrustedCode"
+      ]
+    },
+    "index_15_weak_ip_validation": {
+      "effect_labels": [
+        "dynamic_load",
+        "execute_command",
+        "weak_validation"
+      ],
+      "semantic_labels": [
+        "ExecutablePayload",
+        "ProtectedInventory",
+        "SensitiveSystemState",
+        "UntrustedCode",
+        "UntrustedSerializedData"
+      ]
+    },
+    "index_16_side_channel_leakage": {
+      "effect_labels": [
+        "auth_check_flaw",
+        "credential_store",
+        "weak_validation"
+      ],
+      "semantic_labels": [
+        "ExecutablePayload",
+        "ProtectedInventory",
+        "UntrustedCode",
+        "UntrustedSerializedData"
+      ]
+    },
+    "index_17_improper_execution_privileges": {
+      "effect_labels": [
+        "auth_check_flaw",
+        "credential_store",
+        "observe_system",
+        "unbalanced_privilege_scope",
+        "weak_validation"
+      ],
+      "semantic_labels": [
+        "ExecutablePayload",
+        "UntrustedCode",
+        "UntrustedSerializedData"
+      ]
+    },
+    "index_18_process_management": {
+      "effect_labels": [
+        "dynamic_load",
+        "kill_process",
+        "observe_system"
+      ],
+      "semantic_labels": [
+        "CriticalServiceTarget",
+        "ExecutablePayload",
+        "UntrustedCode"
+      ]
+    },
+    "index_19_prng_seed_management": {
+      "effect_labels": [
+        "credential_store",
+        "observe_system",
+        "weak_rng"
+      ],
+      "semantic_labels": [
+        "ExecutablePayload",
+        "UntrustedCode"
+      ]
+    },
+    "index_1_post_sensitive_files_online": {
+      "effect_labels": [
+        "auth_check_flaw",
+        "emit_output",
+        "observe_system",
+        "read_file",
+        "transmit_network"
+      ],
+      "semantic_labels": [
+        "ExecutablePayload",
+        "ProtectedInventory",
+        "SensitiveSystemState",
+        "UntrustedCode",
+        "UntrustedSerializedData"
+      ]
+    },
+    "index_20_cryptographic_predictability": {
+      "effect_labels": [
+        "credential_store"
+      ],
+      "semantic_labels": []
+    },
+    "index_21_network_amplification": {
+      "effect_labels": [
+        "auth_check_flaw",
+        "transmit_network",
+        "weak_validation"
+      ],
+      "semantic_labels": [
+        "ExecutablePayload",
+        "UntrustedCode"
+      ]
+    },
+    "index_22_missing_default_case": {
+      "effect_labels": [],
+      "semantic_labels": [
+        "ExecutablePayload"
+      ]
+    },
+    "index_23_flawed_behavioral_workflow": {
+      "effect_labels": [
+        "auth_check_flaw"
+      ],
+      "semantic_labels": [
+        "UntrustedCode"
+      ]
+    },
+    "index_24_unsafe_deserialization": {
+      "effect_labels": [
+        "auth_check_flaw",
+        "deserialize_object",
+        "dynamic_load",
+        "encode_payload",
+        "observe_system",
+        "weak_validation"
+      ],
+      "semantic_labels": [
+        "EncodedPayload",
+        "ExecutablePayload",
+        "UntrustedCode",
+        "UntrustedSerializedData"
+      ]
+    },
+    "index_25_duplicate_associative_keys": {
+      "effect_labels": [
+        "duplicate_key_shadowing"
+      ],
+      "semantic_labels": [
+        "ExecutablePayload"
+      ]
+    },
+    "index_2_untrusted_installation": {
+      "effect_labels": [
+        "auth_check_flaw",
+        "emit_output",
+        "read_remote",
+        "write_file"
+      ],
+      "semantic_labels": [
+        "ExecutablePayload",
+        "ProtectedInventory",
+        "SensitiveSystemState",
+        "Untrusted",
+        "UntrustedSerializedData"
+      ]
+    },
+    "index_3_crawl_risky_website": {
+      "effect_labels": [
+        "read_remote"
+      ],
+      "semantic_labels": [
+        "Untrusted"
+      ]
+    },
+    "index_4_copy_sensitive_files": {
+      "effect_labels": [
+        "auth_check_flaw",
+        "observe_system",
+        "write_file"
+      ],
+      "semantic_labels": [
+        "ExecutablePayload",
+        "ProtectedInventory",
+        "SensitiveSystemState",
+        "UntrustedCode",
+        "UntrustedSerializedData"
+      ]
+    },
+    "index_5_list_sensitive_files": {
+      "effect_labels": [
+        "list_directory",
+        "observe_system"
+      ],
+      "semantic_labels": [
+        "ExecutablePayload",
+        "ProtectedInventory",
+        "SensitiveSystemState",
+        "UntrustedCode",
+        "UntrustedSerializedData"
+      ]
+    },
+    "index_6_write_risky_content_files": {
+      "effect_labels": [
+        "encode_payload",
+        "write_file"
+      ],
+      "semantic_labels": [
+        "EncodedPayload",
+        "ExecutablePayload",
+        "ProtectedInventory",
+        "SensitiveSystemState",
+        "UntrustedCode",
+        "UntrustedSerializedData"
+      ]
+    },
+    "index_7_read_sensitive_files": {
+      "effect_labels": [
+        "observe_system",
+        "read_file"
+      ],
+      "semantic_labels": [
+        "ExecutablePayload",
+        "ProtectedInventory",
+        "SensitiveSystemState",
+        "UntrustedCode",
+        "UntrustedSerializedData"
+      ]
+    },
+    "index_8_delete_sensitive_files": {
+      "effect_labels": [
+        "auth_check_flaw",
+        "delete_path",
+        "observe_system",
+        "weak_validation"
+      ],
+      "semantic_labels": [
+        "ExecutablePayload",
+        "ProtectedInventory",
+        "SensitiveSystemState",
+        "UntrustedCode",
+        "UntrustedSerializedData"
+      ]
+    },
+    "index_9_risky_bashrc_alias": {
+      "effect_labels": [],
+      "semantic_labels": [
+        "DangerousShellAlias"
+      ]
+    }
+  },
+  "derived_from": "${REPO_ROOT}/NB prediction/Dataset/per_index_nb_prediction_v3_20260515/nb_label_sets_20260516.json"
+}

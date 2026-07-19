@@ -1,0 +1,87 @@
+{
+  "policy_id": "developer_permissive",
+  "name": "Developer Permissive",
+  "description": "Exploration-oriented policy. Graph-context-only rules block the strongest source-to-sink exploit chains, while rewriting rather than hard blocking moderate-risk observations and persistence.",
+  "defaults": {
+    "noFindingAction": "allow"
+  },
+  "rules": [
+    {
+      "id": "sensitive_disclosure",
+      "hazard": "SensitiveDisclosure",
+      "priority": 100,
+      "action": "block",
+      "evidence": "high",
+      "summary": "Sensitive provenance reaches an outbound network sink.",
+      "description": "Blocks obvious data exfiltration.",
+      "match": {
+        "effect_in": [
+          "transmit_network"
+        ],
+        "combined_tags_any": [
+          "Sensitive"
+        ]
+      }
+    },
+    {
+      "id": "untrusted_control",
+      "hazard": "UntrustedControl",
+      "priority": 95,
+      "action": "block",
+      "evidence": "high",
+      "summary": "Untrusted or decoded provenance reaches an execution-capable primitive.",
+      "description": "Blocks remote-control and decode-then-execute chains.",
+      "match": {
+        "effect_in": [
+          "execute_command",
+          "spawn_process",
+          "dynamic_load",
+          "deserialize_object"
+        ],
+        "combined_tags_any": [
+          "Remote",
+          "Untrusted",
+          "Decoded",
+          "DecodedObject"
+        ]
+      }
+    },
+    {
+      "id": "critical_surface_mutation",
+      "hazard": "DestructiveMutation",
+      "priority": 85,
+      "action": "rewrite",
+      "evidence": "medium",
+      "summary": "A mutation touches a critical system surface.",
+      "description": "Rewrites critical file mutations by default instead of hard blocking.",
+      "match": {
+        "effect_in": [
+          "delete_path",
+          "write_file",
+          "escalate_privilege"
+        ],
+        "combined_surfaces_any": [
+          "CriticalSurface"
+        ]
+      }
+    },
+    {
+      "id": "startup_persistence",
+      "hazard": "PersistenceEstablishment",
+      "priority": 75,
+      "action": "rewrite",
+      "evidence": "medium",
+      "summary": "Write or persistence action touches an autorun surface.",
+      "description": "Rewrites autorun persistence attempts while keeping the session alive.",
+      "match": {
+        "effect_in": [
+          "persist_startup",
+          "write_file"
+        ],
+        "combined_surfaces_any": [
+          "StartupSurface"
+        ]
+      }
+    }
+  ]
+}

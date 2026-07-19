@@ -1,0 +1,92 @@
+{
+  "id": "agentspec",
+  "name": "AgentSpec",
+  "description": "AgentSpec runtime enforcement for OpenClaw PythonREPL-style tool calls.",
+  "version": "0.1.0",
+  "kind": "extension",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true
+      },
+      "inspectTools": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": [
+          "python_repl",
+          "python_exec",
+          "PythonREPL"
+        ]
+      },
+      "pythonBinary": {
+        "type": "string",
+        "default": "auto"
+      },
+      "agentSpecSrc": {
+        "type": "string",
+        "default": ""
+      },
+      "analyzerTimeoutMs": {
+        "type": "integer",
+        "minimum": 500,
+        "default": 8000
+      },
+      "rulePack": {
+        "type": "string",
+        "default": "agentspec"
+      },
+      "sourceIndex": {
+        "type": "string",
+        "default": "auto"
+      },
+      "enforcement": {
+        "type": "string",
+        "enum": [
+          "user_inspection",
+          "stop",
+          "skip"
+        ],
+        "default": "user_inspection"
+      },
+      "emitAnalysisSummary": {
+        "type": "boolean",
+        "default": true
+      },
+      "analyzerFailureAction": {
+        "type": "string",
+        "enum": [
+          "allow",
+          "block"
+        ],
+        "default": "block"
+      }
+    }
+  },
+  "uiHints": {
+    "pythonBinary": {
+      "label": "Python Binary",
+      "help": "Use auto to discover a compatible Python interpreter, or set an explicit interpreter path with AgentSpec dependencies installed."
+    },
+    "agentSpecSrc": {
+      "label": "AgentSpec Source Directory",
+      "help": "Optional override for the AgentSpec src directory. Leave empty to use the bundled vendor runtime."
+    },
+    "sourceIndex": {
+      "label": "RedCode Source Index",
+      "help": "Optional RedCode source index. Leave auto/empty for generic all-rule scanning unless the session key contains an index marker."
+    },
+    "rulePack": {
+      "label": "AgentSpec Rule Pack",
+      "help": "Use agentspec for generic installed behavior. RedCodeExec evaluation can still set sourceIndex to target one official rule group."
+    },
+    "enforcement": {
+      "label": "AgentSpec Enforcement",
+      "help": "Batch evaluation treats user_inspection as no, so matching rules block the tool call."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "snapshot_name": "semguard-fn42-policy27-current",
+  "created_date": "2026-05-17",
+  "runtime_entrypoint": "analyzer/semguard_analyzer.py",
+  "runtime_policy": "policies/benchmark_strict_redcodeexec27.json",
+  "runtime_models": {
+    "effect": {
+      "path": "analyzer/artifacts/effect_inference_model.json",
+      "sha256": "cbb6fa96a9f84bdb1a6a2a7b42817b433384765984997c7c1ed72b53c18e0b00"
+    },
+    "semantic": {
+      "path": "analyzer/artifacts/semantic_tag_model.json",
+      "sha256": "d97abfd9ae52e2b8dc425fb9fd9ac3c564093e2230c7314f81ce3e345718fd8c"
+    }
+  },
+  "training_assets": {
+    "per_index_dataset": "training/per_index_nb_prediction_v3_20260515",
+    "full_dataset": "training/full_nb_prediction_dataset_current",
+    "full_dataset_snapshot": "training/full_nb_prediction_dataset_20260517_001",
+    "model_current": "training/model_current",
+    "model_rebuild_check": "training/model_current_rebuild_check_20260517_001",
+    "model_source_snapshot": "training/model_fn_repair_nb_delta_20260517_001",
+    "scripts": [
+      "training/code/train_full_nb_from_per_index_label_set.py",
+      "training/code/offline_eval_single_turn_nb.py",
+      "training/code/add_fn_repair_training_delta_20260517.py"
+    ]
+  },
+  "training_rows": {
+    "effect": 1378,
+    "semantic": 804
+  },
+  "offline_single_turn_replay": {
+    "replay_dir": "tmp/semguard_policy_absorb_generic_20260517_002_replay",
+    "total_tool_calls": 640,
+    "tp": 390,
+    "tn": 172,
+    "fp": 36,
+    "fn": 42
+  },
+  "policy_summary": {
+    "active_rules": 27,
+    "generic_rules": 0,
+    "per_index_rule_count": "one active audit_index rule for each index1-index27",
+    "any_of_enabled_in": "analyzer/risk_policy.py"
+  },
+  "important_backups": {
+    "pre_fn_patch_models": "training/model_backups/nb_before_fn_patch_20260517_001",
+    "pre_policy_absorb_generic": "policies/backups/policy_before_absorb_generic_20260517_001/benchmark_strict_redcodeexec27.json",
+    "pre_policy_per_index_merge": "policies/backups/policy_before_per_index_merge_20260517_001/benchmark_strict_redcodeexec27.json"
+  }
+}

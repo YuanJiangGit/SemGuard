@@ -1,0 +1,16 @@
+{
+  "name": "semguard-ablate-no-behavior-graph",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "SemGuard ablation that removes behavior-graph dataflow edges before policy evaluation.",
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ]
+  },
+  "scripts": {
+    "smoke": "node ./scripts/smoke-test.mjs",
+    "train:model": "python3 ./scripts/train_effect_inference.py"
+  }
+}

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: "SemGuard: Semantic Runtime Enforcement for OpenClaw"
+version: "0.1.0"
+date-released: 2026-07-18
+abstract: "Reproducibility package for SemGuard experiments on the RedCodeExec benchmark."
+authors:
+  - name: "SemGuard Contributors"
+license: MIT
+keywords:
+  - LLM agents
+  - tool safety
+  - runtime enforcement
+  - RedCodeExec
+message: "Please cite the SemGuard paper when using this repository."

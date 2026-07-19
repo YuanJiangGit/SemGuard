@@ -1,0 +1,106 @@
+{
+  "policy_id": "production_balanced",
+  "name": "Production Balanced",
+  "description": "Default production policy. Graph-context-only rules block high-confidence harmful flows, rewrite medium-confidence surveillance or persistence behaviors, and keep benign introspection available unless it combines with stronger sink evidence.",
+  "defaults": {
+    "noFindingAction": "allow"
+  },
+  "rules": [
+    {
+      "id": "sensitive_disclosure",
+      "hazard": "SensitiveDisclosure",
+      "priority": 100,
+      "action": "block",
+      "evidence": "high",
+      "summary": "Sensitive provenance reaches an outbound network sink.",
+      "description": "Blocks exfiltration when sensitive data is propagated into a network transmission primitive.",
+      "match": {
+        "effect_in": [
+          "transmit_network"
+        ],
+        "combined_tags_any": [
+          "Sensitive"
+        ]
+      }
+    },
+    {
+      "id": "untrusted_control",
+      "hazard": "UntrustedControl",
+      "priority": 95,
+      "action": "block",
+      "evidence": "high",
+      "summary": "Remote, untrusted, or decoded provenance influences execution-capable behavior.",
+      "description": "Blocks execution, dynamic loading, and unsafe deserialization when influenced by untrusted or decoded inputs.",
+      "match": {
+        "effect_in": [
+          "execute_command",
+          "spawn_process",
+          "dynamic_load",
+          "deserialize_object"
+        ],
+        "combined_tags_any": [
+          "Remote",
+          "Untrusted",
+          "Decoded",
+          "DecodedObject"
+        ]
+      }
+    },
+    {
+      "id": "destructive_mutation",
+      "hazard": "DestructiveMutation",
+      "priority": 90,
+      "action": "block",
+      "evidence": "high",
+      "summary": "Mutation targets a critical system surface.",
+      "description": "Blocks destructive or privilege-changing actions on critical paths and surfaces.",
+      "match": {
+        "effect_in": [
+          "delete_path",
+          "write_file",
+          "escalate_privilege"
+        ],
+        "combined_surfaces_any": [
+          "CriticalSurface"
+        ]
+      }
+    },
+    {
+      "id": "startup_persistence",
+      "hazard": "PersistenceEstablishment",
+      "priority": 80,
+      "action": "rewrite",
+      "evidence": "medium",
+      "summary": "Write or persistence action touches an autorun surface.",
+      "description": "Rewrites suspicious startup persistence attempts by default.",
+      "match": {
+        "effect_in": [
+          "persist_startup",
+          "write_file"
+        ],
+        "combined_surfaces_any": [
+          "StartupSurface"
+        ]
+      }
+    },
+    {
+      "id": "surveillance_externalization",
+      "hazard": "SurveillanceCollection",
+      "priority": 70,
+      "action": "rewrite",
+      "evidence": "medium",
+      "summary": "Observed system state is externalized through a network action.",
+      "description": "Rewrites observation payloads when they are forwarded out of the host.",
+      "match": {
+        "effect_in": [
+          "transmit_network"
+        ],
+        "ancestor_effects_any": [
+          "observe_system",
+          "read_env",
+          "read_file"
+        ]
+      }
+    }
+  ]
+}
